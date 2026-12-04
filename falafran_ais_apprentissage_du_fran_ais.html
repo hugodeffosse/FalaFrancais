@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FalaFrançais — Unifor | Aprenda Francês Passo a Passo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            unifor: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#4F46E5',
+              600: '#4338CA',
+              700: '#3730A3',
+              900: '#1E1B4B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
+      70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+    .node-available {
+      animation: pulseRing 2.2s infinite;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== AUTH GATE (LOGIN / REGISTER UNIFOR) ==================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-50 via-slate-50 to-emerald-50">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden fade-in">
+      <!-- Auth Header -->
+      <div class="bg-gradient-to-r from-indigo-700 via-blue-600 to-indigo-600 p-6 text-white text-center relative">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 text-2xl font-extrabold mb-3 shadow-inner">
+          FF
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">FalaFrançais</h1>
+        <p class="text-indigo-100 text-xs sm:text-sm mt-1">Plataforma Exclusiva de Francês • Comunidade Unifor 🇧🇷🇫🇷</p>
+        <div id="storage-status-pill" class="mt-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-white/90">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Inicializando...</span>
+        </div>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="p-6 sm:p-7">
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6 border border-slate-200">
+          <button id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-sm font-bold bg-white text-indigo-600 shadow-sm transition">
+            Entrar
+          </button>
+          <button id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            Criar Conta
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">E-mail ou Matrícula Unifor</label>
+            <input type="text" id="login-identifier" required placeholder="Ex: 2310452 ou ana@edu.unifor.br" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Senha</label>
+            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm">
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition">
+            Entrar na Plataforma ➔
+          </button>
+        </form>
+
+        <!-- REGISTER FORM (EXCLUSIVO UNIFOR) -->
+        <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+          <div class="text-center mb-2">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+              🎓 Criar Conta — Exclusivo Unifor
+            </span>
+          </div>
+
+          <!-- Profile Photo Upload with Circular Preview -->
+          <div class="flex flex-col items-center">
+            <label for="reg-photo" class="cursor-pointer group relative">
+              <div class="w-20 h-20 rounded-full border-2 border-dashed border-indigo-300 bg-indigo-50/50 flex items-center justify-center overflow-hidden shadow-sm group-hover:border-indigo-500 transition">
+                <img id="reg-photo-preview" src="" alt="Preview" class="hidden w-full h-full object-cover">
+                <span id="reg-photo-placeholder" class="text-2xl text-indigo-400">📷</span>
+              </div>
+              <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center shadow border-2 border-white">+</span>
+              <input type="file" id="reg-photo" accept="image/*" onchange="handlePhotoUpload(event, 'register')" class="hidden">
+            </label>
+            <span class="text-[11px] text-slate-500 mt-1.5 font-medium">Foto de perfil (redimensionada 200×200)</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nome completo *</label>
+            <input type="text" id="reg-name" required placeholder="Ex: Lucas Oliveira" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Matrícula Unifor *</label>
+              <input type="text" id="reg-matricula" required placeholder="Ex: 2310452" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Senha *</label>
+              <input type="password" id="reg-password" required minlength="4" placeholder="Mín. 4 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">E-mail *</label>
+            <input type="email" id="reg-email" required placeholder="Ex: lucas@edu.unifor.br" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm">
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition">
+            Criar Minha Conta Unifor ✅
+          </button>
+        </form>
+
+        <!-- Discreet Quick Test / Creator Access -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+          <button type="button" onclick="quickDemoLogin()" class="text-indigo-600 hover:text-indigo-800 font-semibold transition">
+            ⚡ Testar conta demonstração
+          </button>
+          <button type="button" onclick="quickAdminLogin()" class="text-slate-400 hover:text-slate-700 font-medium transition">
+            ⚙️ Acesso Criador (Admin)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER & HUD ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+          <!-- Logo & Navigation -->
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMode('student'); closeLesson();">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-blue-500 to-emerald-500 p-0.5 shadow-sm flex-shrink-0">
+                <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center font-extrabold text-indigo-600 text-base tracking-tighter">
+                  FF
+                </div>
+              </div>
+              <div>
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+                  Fala<span class="text-indigo-600">Français</span>
+                </h1>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Unifor Edition</span>
+              </div>
+            </div>
+
+            <!-- Nav Tabs -->
+            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button id="tab-student" onclick="switchMode('student')" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+                <span>🎓</span><span>Aprender</span>
+              </button>
+              <button id="tab-profile" onclick="switchMode('profile')" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+                <span>🌳</span><span>Meu Perfil</span>
+              </button>
+              <button id="tab-admin" onclick="switchMode('admin')" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+                <span>⚙️</span><span>Admin</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Player HUD + Mini User -->
+          <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <!-- Level & XP -->
+            <div class="flex items-center gap-2 min-w-[130px]">
+              <div id="hud-level-badge" class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                N1
+              </div>
+              <div class="flex-1">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                  <span id="hud-level-text">Nível 1</span>
+                  <span id="hud-xp-text" class="text-indigo-600">0 XP</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                  <div id="hud-xp-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elo Rank -->
+            <div id="hud-elo-badge" class="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-lg border bg-amber-50 text-amber-700 border-amber-200">
+              <span>🏆</span>
+              <span id="hud-elo-text">Bronze • 1000</span>
+            </div>
+
+            <!-- User Avatar & Logout -->
+            <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+              <img id="hud-avatar" onclick="switchMode('profile')" src="" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-indigo-200 cursor-pointer bg-indigo-100">
+              <button onclick="logout()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition px-1.5 py-1 rounded-lg hover:bg-rose-50" title="Sair da conta">
+                Sair
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- ==================== 1. STUDENT VIEW (APRENDER) ==================== -->
+      <section id="view-student" class="fade-in">
+        <!-- Path View -->
+        <div id="student-path-view">
+          <div class="mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 mb-2">
+                🇧🇷 ➔ 🇫🇷 Trilha de Aprendizado
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Sua jornada no Francês</h2>
+              <p class="text-slate-600 mt-1 text-sm sm:text-base">Obtenha pelo menos <strong>70%</strong> em cada lição para desbloquear os próximos ramos da sua Árvore de Competências.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="switchMode('profile')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-indigo-700 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                <span>🌳</span> Ver Árvore de Competências
+              </button>
+              <div id="test-mode-banner" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+                <span>🔓</span><span>Modo Teste</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="lessons-path-container" class="space-y-8">
+            <!-- Grouped by Tier via JS -->
+          </div>
+        </div>
+
+        <!-- Active Lesson View -->
+        <div id="student-lesson-view" class="hidden max-w-3xl mx-auto">
+          <div class="flex items-center justify-between mb-6">
+            <button onclick="closeLesson()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm transition">
+              <span>←</span><span>Voltar</span>
+            </button>
+            <div class="text-right">
+              <span id="active-lesson-level" class="text-xs font-bold uppercase tracking-wider text-indigo-600">Palier 1 • A1</span>
+              <h3 id="active-lesson-title" class="text-base sm:text-lg font-bold text-slate-900">Título</h3>
+            </div>
+          </div>
+
+          <!-- STEP 1: COURSE SUMMARY -->
+          <div id="lesson-step-course" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 fade-in">
+            <div class="flex items-center gap-3 mb-4">
+              <div id="course-icon" class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl">📖</div>
+              <div>
+                <h4 class="text-lg font-bold text-slate-900">Resumo da Lição</h4>
+                <p class="text-sm text-slate-500">Estude o vocabulário e pratique a pronúncia (normal ou lenta).</p>
+              </div>
+            </div>
+
+            <div id="course-content-text" class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6"></div>
+
+            <div class="mb-8">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                <span>🗣️</span> Vocabulário Essencial
+              </h5>
+              <div id="course-vocab-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="flex justify-end pt-4 border-t border-slate-100">
+              <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+                <span>Começar Exercícios</span><span>➔</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: INTERACTIVE QUIZ -->
+          <div id="lesson-step-quiz" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 fade-in">
+            <div class="mb-6">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+                <span id="quiz-progress-label">Questão 1 de 4</span>
+                <span id="quiz-score-live" class="text-emerald-600">Acertos: 0</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 25%"></div>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <div class="flex items-start justify-between gap-3">
+                <h4 id="quiz-question-prompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h4>
+                <div id="quiz-audio-controls" class="hidden flex items-center gap-1.5 flex-shrink-0">
+                  <button onclick="playCurrentQuestionAudio(0.95)" class="w-10 h-10 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200 flex items-center justify-center text-lg transition" title="Ouvir normal">🔊</button>
+                  <button onclick="playCurrentQuestionAudio(0.62)" class="w-10 h-10 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 flex items-center justify-center text-base transition" title="Ouvir devagar">🐢</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="quiz-qcm-container" class="space-y-3 mb-6"></div>
+
+            <div id="quiz-text-container" class="hidden mb-6">
+              <label for="quiz-text-input" class="block text-xs font-semibold text-slate-500 mb-2">Digite sua resposta em francês:</label>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="quiz-text-input" autocomplete="off" placeholder="Digite aqui..." class="flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-base font-medium text-slate-900 transition" onkeydown="if(event.key==='Enter') submitTextAnswer()">
+                <button id="quiz-text-submit-btn" onclick="submitTextAnswer()" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-sm">
+                  Verificar
+                </button>
+              </div>
+            </div>
+
+            <div id="quiz-feedback-box" class="hidden rounded-xl p-4 sm:p-5 mb-6 border fade-in">
+              <div class="flex items-start gap-3">
+                <span id="quiz-feedback-icon" class="text-2xl leading-none">✅</span>
+                <div class="flex-1">
+                  <h5 id="quiz-feedback-title" class="font-bold text-base"></h5>
+                  <p id="quiz-feedback-accent-note" class="hidden text-xs font-semibold text-amber-700 bg-amber-100/80 px-2.5 py-1 rounded-lg mt-1.5 inline-block"></p>
+                  <p id="quiz-feedback-explanation" class="text-sm mt-1 leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition flex items-center justify-center gap-2">
+                <span id="quiz-next-btn-text">Próxima Questão</span><span>➔</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: LESSON RESULT -->
+          <div id="lesson-step-result" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 text-center fade-in">
+            <div id="result-stars" class="text-4xl mb-3 tracking-widest">⭐⭐⭐</div>
+            <h3 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Lição Concluída!</h3>
+            <p id="result-subtitle" class="text-slate-600 mb-6 max-w-md mx-auto text-sm sm:text-base"></p>
+            <div id="result-levelup-banner" class="hidden mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600 text-white text-xs font-bold shadow">
+              🎉 Parabéns! Você subiu para o <span id="result-new-level">Nível 2</span>!
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-xs font-bold text-slate-500 uppercase">Precisão</div>
+                <div id="result-score-pct" class="text-2xl font-extrabold text-indigo-600 mt-1">100%</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                <div class="text-xs font-bold text-emerald-700 uppercase">XP Ganho</div>
+                <div id="result-xp-earned" class="text-2xl font-extrabold text-emerald-600 mt-1">+50</div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                <div class="text-xs font-bold text-amber-700 uppercase">Elo</div>
+                <div id="result-elo-change" class="text-2xl font-extrabold text-amber-600 mt-1">+20</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button onclick="closeLesson()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold transition">
+                Voltar à Trilha
+              </button>
+              <button onclick="closeLesson(); switchMode('profile');" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                🌳 Ver na Árvore
+              </button>
+              <button id="result-retry-btn" onclick="restartCurrentLesson()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold transition hidden">
+                Tentar Novamente
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. PROFILE & SKILL TREE VIEW (MEU PERFIL) ==================== -->
+      <section id="view-profile" class="hidden fade-in space-y-6">
+
+        <!-- Profile Header Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+          <div class="flex flex-col md:flex-row md:items-center gap-6">
+            <!-- Editable Avatar -->
+            <div class="flex-shrink-0 flex flex-col items-center">
+              <label for="profile-photo-input" class="cursor-pointer group relative">
+                <img id="profile-avatar" src="" alt="Foto de perfil" class="w-24 h-24 rounded-full object-cover border-4 border-indigo-100 shadow-md bg-indigo-50">
+                <div class="absolute inset-0 rounded-full bg-slate-900/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+                  📷 Alterar
+                </div>
+                <input type="file" id="profile-photo-input" accept="image/*" onchange="handlePhotoUpload(event, 'profile')" class="hidden">
+              </label>
+              <span class="text-[11px] text-slate-400 mt-1.5">Clique na foto para alterar</span>
+            </div>
+
+            <!-- User Info -->
+            <div class="flex-1 text-center md:text-left">
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1.5">
+                <h2 id="profile-name" class="text-2xl font-extrabold text-slate-900">Nome do Aluno</h2>
+                <span id="profile-rank-badge" class="px-3 py-1 rounded-full text-xs font-bold border bg-amber-50 text-amber-700 border-amber-200">
+                  🏆 Débutant Bronze
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs sm:text-sm text-slate-600 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-mono font-bold border border-indigo-100">
+                  🎓 Matrícula Unifor: <span id="profile-matricula">0000000</span>
+                </span>
+                <span class="inline-flex items-center gap-1 text-slate-500">
+                  ✉️ <span id="profile-email">email@unifor.br</span>
+                </span>
+              </div>
+
+              <!-- Level Progress Bar -->
+              <div class="max-w-md mx-auto md:mx-0">
+                <div class="flex items-center justify-between text-xs font-bold mb-1">
+                  <span id="profile-level-label" class="text-indigo-700">Nível 1</span>
+                  <span id="profile-xp-next" class="text-slate-500">0 / 100 XP para o próximo nível</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
+                  <div id="profile-xp-bar" class="h-full bg-gradient-to-r from-indigo-600 to-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Stats Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-100">
+            <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4">
+              <div class="text-xs font-bold text-indigo-600 uppercase">Score Total (XP)</div>
+              <div id="stat-xp" class="text-2xl font-extrabold text-slate-900 mt-1">0 XP</div>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200/70 rounded-xl p-4">
+              <div class="text-xs font-bold text-amber-700 uppercase">Score Elo</div>
+              <div id="stat-elo" class="text-2xl font-extrabold text-slate-900 mt-1">1000</div>
+            </div>
+            <div class="bg-emerald-50/70 border border-emerald-200/70 rounded-xl p-4">
+              <div class="text-xs font-bold text-emerald-700 uppercase">Lições Concluídas</div>
+              <div id="stat-completed" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 6</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="text-xs font-bold text-slate-500 uppercase">Taxa Média de Acerto</div>
+              <div id="stat-avg-score" class="text-2xl font-extrabold text-slate-900 mt-1">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Skill Tree Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                <span>🌳</span> Árvore de Competências
+              </h3>
+              <p class="text-sm text-slate-500">Clique em qualquer lição disponível ou concluída para ver detalhes e praticar.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Concluída</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-600"></span> Disponível</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-300"></span> Bloqueada</span>
+            </div>
+          </div>
+
+          <!-- Skill Tree Canvas + SVG Connectors -->
+          <div class="relative overflow-x-auto pb-4">
+            <div id="skill-tree-wrapper" class="relative min-w-[600px] py-4 px-2">
+              <svg id="skill-tree-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+              <div id="skill-tree-tiers" class="relative z-10 space-y-12">
+                <!-- Tiers & Nodes injected via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Node Detail Drawer -->
+          <div id="tree-node-detail" class="hidden mt-6 p-5 rounded-2xl bg-slate-50 border border-indigo-200 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div id="detail-icon" class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">👋</div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="detail-cefr" class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">A1</span>
+                    <span id="detail-status" class="text-xs font-bold text-emerald-600">✅ Concluída</span>
+                  </div>
+                  <h4 id="detail-title" class="text-lg font-bold text-slate-900 mt-1">Título da Lição</h4>
+                  <p id="detail-desc" class="text-sm text-slate-600 mt-0.5"></p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <button id="detail-launch-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+                  Iniciar Lição ▶
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. ADMIN VIEW (FRENCH) ==================== -->
+      <section id="view-admin" class="hidden fade-in space-y-6">
+        <!-- Admin Top Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 mb-2">
+                🛠️ Espace Administrateur (Français)
+              </span>
+              <h2 class="text-2xl font-extrabold text-slate-900">Gestion Pédagogique & Étudiants Unifor</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Créez vos leçons, organisez l'arbre de compétences et suivez les comptes inscrits.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs font-semibold text-slate-700">
+                <input type="checkbox" id="admin-unlock-toggle" onchange="toggleUnlockAll(this.checked)" class="w-4 h-4 rounded text-indigo-600">
+                <span>Débloquer tout (Test)</span>
+              </label>
+              <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
+                ⬇️ Exporter JSON
+              </button>
+              <label class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+                ⬆️ Importer JSON
+                <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+              </label>
+            </div>
+          </div>
+
+          <!-- Admin Sub-Tabs -->
+          <div class="flex items-center gap-2 mt-5 pt-4 border-t border-slate-100">
+            <button id="admin-subtab-lessons" onclick="switchAdminSubTab('lessons')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+              📘 Leçons & Questions
+            </button>
+            <button id="admin-subtab-students" onclick="switchAdminSubTab('students')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              🎓 Étudiants inscrits (Unifor) (<span id="admin-students-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- ADMIN SUBTAB 1: LESSONS & QUESTIONS -->
+        <div id="admin-panel-lessons" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Lessons Sidebar -->
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-slate-900">Leçons (<span id="admin-lessons-count">0</span>)</h3>
+              <button onclick="createNewLesson()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                + Nouvelle leçon
+              </button>
+            </div>
+            <div id="admin-lessons-list" class="space-y-2.5 max-h-[650px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Lesson Editor -->
+          <div class="lg:col-span-8 space-y-6">
+            <div id="admin-empty-editor" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-10 text-center">
+              <div class="text-4xl mb-3">📝</div>
+              <h3 class="text-lg font-bold text-slate-900">Sélectionnez une leçon à modifier</h3>
+            </div>
+
+            <div id="admin-lesson-editor" class="hidden space-y-6">
+              <!-- Lesson Metadata -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                  <h3 class="text-lg font-bold text-slate-900">📘 Détails de la leçon</h3>
+                  <div class="flex items-center gap-2">
+                    <button onclick="testSelectedLesson()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                      ▶ Tester
+                    </button>
+                    <button onclick="confirmDeleteSelectedLesson()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+                      🗑️
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 mb-4">
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Icône</label>
+                    <input type="text" id="edit-lesson-icon" oninput="saveLessonEdits()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-center text-lg">
+                  </div>
+                  <div class="sm:col-span-7">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Titre (en portugais)</label>
+                    <input type="text" id="edit-lesson-title" oninput="saveLessonEdits()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium">
+                  </div>
+                  <div class="sm:col-span-3">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Niveau CECRL</label>
+                    <select id="edit-lesson-cefr" onchange="saveLessonEdits()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                      <option value="A1">A1</option>
+                      <option value="A1+">A1+</option>
+                      <option value="A2">A2</option>
+                      <option value="B1">B1</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Palier dans l'arbre</label>
+                    <input type="number" min="1" max="10" id="edit-lesson-tier" oninput="saveLessonEdits()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Leçon prérequise</label>
+                    <select id="edit-lesson-prereq" onchange="saveLessonEdits()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                      <option value="">Aucune (Départ)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Récompense XP</label>
+                    <input type="number" min="10" step="10" id="edit-lesson-xp" oninput="saveLessonEdits()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Description courte (en portugais)</label>
+                  <input type="text" id="edit-lesson-desc" oninput="saveLessonEdits()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+
+                <div class="mb-5">
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Contenu du cours / Astuces (en portugais)</label>
+                  <textarea id="edit-lesson-content" rows="3" oninput="saveLessonEdits()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="block text-xs font-bold text-slate-600">Vocabulaire (Français ➔ Portugais)</label>
+                    <button onclick="addVocabRow()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">+ Ajouter un mot</button>
+                  </div>
+                  <div id="edit-vocab-list" class="space-y-2"></div>
+                </div>
+              </div>
+
+              <!-- Questions Manager -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                  <h3 class="text-lg font-bold text-slate-900">❓ Questions (<span id="admin-questions-count">0</span>)</h3>
+                  <button onclick="openQuestionForm()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                    + Ajouter une question
+                  </button>
+                </div>
+
+                <div id="admin-question-form" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 mb-5 fade-in">
+                  <div class="flex items-center justify-between mb-4">
+                    <h4 id="q-form-title" class="text-sm font-bold text-slate-900">Nouvelle question</h4>
+                    <button onclick="closeQuestionForm()" class="text-xs font-semibold text-slate-500">✕ Fermer</button>
+                  </div>
+                  <input type="hidden" id="q-edit-index" value="-1">
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-3">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Type</label>
+                      <select id="q-type" onchange="toggleQuestionTypeFields()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+                        <option value="qcm">QCM (Choix multiple)</option>
+                        <option value="text">Réponse écrite (Texte libre)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Phrase française à prononcer (audio)</label>
+                      <input type="text" id="q-audio" placeholder="Ex: Bonjour !" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Énoncé (en portugais)</label>
+                    <input type="text" id="q-prompt" placeholder="Ex: Como se diz 'Bom dia' em francês?" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+                  </div>
+
+                  <div id="q-fields-qcm" class="mb-3 bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Options (cochez la bonne réponse)</label>
+                    <div class="flex items-center gap-2"><input type="radio" name="q-correct-radio" value="0" checked><input type="text" id="q-opt-0" placeholder="Option 1" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm"></div>
+                    <div class="flex items-center gap-2"><input type="radio" name="q-correct-radio" value="1"><input type="text" id="q-opt-1" placeholder="Option 2" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm"></div>
+                    <div class="flex items-center gap-2"><input type="radio" name="q-correct-radio" value="2"><input type="text" id="q-opt-2" placeholder="Option 3" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm"></div>
+                    <div class="flex items-center gap-2"><input type="radio" name="q-correct-radio" value="3"><input type="text" id="q-opt-3" placeholder="Option 4" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm"></div>
+                  </div>
+
+                  <div id="q-fields-text" class="hidden mb-3 bg-white p-3.5 rounded-xl border border-slate-200">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Réponses acceptées (séparées par des virgules)</label>
+                    <input type="text" id="q-accepted-answers" placeholder="Ex: Merci, Merci beaucoup" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Explication pédagogique (en portugais)</label>
+                    <input type="text" id="q-explanation" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+                  </div>
+
+                  <div class="flex justify-end gap-2">
+                    <button onclick="closeQuestionForm()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold">Annuler</button>
+                    <button onclick="saveQuestionForm()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Enregistrer</button>
+                  </div>
+                </div>
+
+                <div id="admin-questions-list" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN SUBTAB 2: REGISTERED STUDENTS (UNIFOR) -->
+        <div id="admin-panel-students" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">🎓 Étudiants inscrits (Unifor)</h3>
+              <p class="text-xs text-slate-500">Liste des comptes synchronisés (Firebase Firestore / localStorage).</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
+                  <th class="py-3 px-3">Étudiant</th>
+                  <th class="py-3 px-3">Matrícula Unifor</th>
+                  <th class="py-3 px-3">Niveau & XP</th>
+                  <th class="py-3 px-3">Score Elo</th>
+                  <th class="py-3 px-3">Leçons réussies</th>
+                </tr>
+              </thead>
+              <tbody id="admin-students-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p><strong>FalaFrançais</strong> — Comunidade Unifor 🇧🇷🇫🇷</p>
+        <p id="footer-storage-info">Pronto para Firebase & GitHub Pages</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== CUSTOM MODAL & TOAST ==================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <h4 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Confirmation</h4>
+      <p id="modal-message" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold">Annuler</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm">Confirmer</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT (MODULE WITH FIREBASE + FALLBACK) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /*
+     * =========================================================================
+     * ARCHITECTURE DES DONNÉES FIREBASE FIRESTORE (pour reprise sur GitHub)
+     * =========================================================================
+     * 1) Collection des comptes utilisateurs :
+     *    /artifacts/{appId}/public/data/unifor_users/{userId}
+     *    Champs : { id, name, matricula, email, passwordHash, photoDataUrl,
+     *               xp, elo, completedLessons: { [lessonId]: bestScorePct },
+     *               unlockAll, createdAt }
+     *
+     * 2) Document global des leçons (éditable par l'Admin) :
+     *    /artifacts/{appId}/public/data/falafrancais_config/lessons_catalog
+     *    Champs : { lessons: [...], updatedAt }
+     *
+     * Si __firebase_config n'est pas défini (ex: hébergement GitHub Pages pur),
+     * l'application bascule automatiquement et sans erreur sur localStorage.
+     */
+
+    const STORAGE_KEYS = {
+      LESSONS: 'falafrancais_v2_lessons',
+      USERS: 'falafrancais_v2_users',
+      SESSION: 'falafrancais_v2_session_uid'
+    };
+
+    // =========================================================================
+    // 1. 6 PRE-FILLED LESSONS ORGANIZED AS A SKILL TREE (4 TIERS)
+    // =========================================================================
+    const DEFAULT_LESSONS = [
+      {
+        id: 'l1',
+        tier: 1,
+        prereqId: '',
+        cefr: 'A1',
+        icon: '👋',
+        title: 'Saudações e Polidez',
+        description: 'Cumprimentar, agradecer e se despedir com educação na França.',
+        xp: 50,
+        content: 'Na França, "la politesse" é fundamental! Sempre comece uma conversa com "Bonjour" (dia) ou "Bonsoir" (noite).\n\nDica: Em "Merci", o "r" tem som forte na garganta, parecido com o "r" de "rato" no Brasil.',
+        vocab: [
+          { fr: 'Bonjour', pt: 'Bom dia / Olá' },
+          { fr: 'Bonsoir', pt: 'Boa noite (ao chegar)' },
+          { fr: 'Merci beaucoup', pt: 'Muito obrigado(a)' },
+          { fr: "S'il vous plaît", pt: 'Por favor' },
+          { fr: 'Au revoir', pt: 'Tchau / Até logo' }
+        ],
+        questions: [
+          { type: 'qcm', prompt: 'Como se diz "Bom dia" em francês?', audio: 'Bonjour', options: ['Bonsoir', 'Bonjour', 'Merci', 'Au revoir'], correctIndex: 1, explanation: '"Bonjour" é usado durante todo o dia para cumprimentar.' },
+          { type: 'text', prompt: 'Escreva "Obrigado" em francês:', audio: 'Merci', acceptedAnswers: ['Merci', 'Merci beaucoup'], explanation: '"Merci" significa obrigado(a).' },
+          { type: 'qcm', prompt: 'O que significa "S\'il vous plaît"?', audio: "S'il vous plaît", options: ['Desculpe', 'Até logo', 'Por favor', 'Boa noite'], correctIndex: 2, explanation: '"S\'il vous plaît" é a forma educada de pedir algo.' }
+        ]
+      },
+      {
+        id: 'l2',
+        tier: 2,
+        prereqId: 'l1',
+        cefr: 'A1',
+        icon: '🪪',
+        title: 'Apresentar-se',
+        description: 'Dizer seu nome, nacionalidade brasileira e perguntar como alguém está.',
+        xp: 60,
+        content: 'Use "Je m\'appelle..." para dizer seu nome.\nPara nacionalidade: "Je suis brésilien" (masc.) ou "Je suis brésilienne" (fem.).\nPara perguntar se está tudo bem: "Comment ça va ?".',
+        vocab: [
+          { fr: "Je m'appelle...", pt: 'Eu me chamo...' },
+          { fr: 'Je suis brésilien', pt: 'Eu sou brasileiro' },
+          { fr: 'Je suis brésilienne', pt: 'Eu sou brasileira' },
+          { fr: 'Enchanté', pt: 'Prazer em conhecer' },
+          { fr: 'Comment ça va ?', pt: 'Como vai?' }
+        ],
+        questions: [
+          { type: 'qcm', prompt: 'Como dizer "Eu me chamo Ana"?', audio: "Je m'appelle Ana", options: ['Je suis Ana', "Je m'appelle Ana", 'Bonjour Ana', 'Enchanté Ana'], correctIndex: 1, explanation: 'Usamos o verbo "s\'appeler": Je m\'appelle.' },
+          { type: 'qcm', prompt: 'Como uma mulher diz "Eu sou brasileira"?', audio: 'Je suis brésilienne', options: ['Je suis brésilien', 'Je suis brésilienne', 'Je suis Brasil', 'Je m\'appelle brésilienne'], correctIndex: 1, explanation: 'No feminino, dobramos o "n" e adicionamos "e": brésilienne.' },
+          { type: 'text', prompt: 'Escreva "Prazer em conhecer" em francês:', audio: 'Enchanté', acceptedAnswers: ['Enchanté', 'Enchantée'], explanation: '"Enchanté(e)" significa prazer em conhecê-lo(a).' }
+        ]
+      },
+      {
+        id: 'l3',
+        tier: 2,
+        prereqId: 'l1',
+        cefr: 'A1',
+        icon: '☕',
+        title: 'Números e Café',
+        description: 'Contar até 5 e pedir um café ou croissant em Paris.',
+        xp: 60,
+        content: 'Os números básicos: Un (1), Deux (2), Trois (3), Quatre (4), Cinq (5).\nNo café: "Un café, s\'il vous plaît" ou "Deux croissants".',
+        vocab: [
+          { fr: 'Un / Deux / Trois', pt: 'Um / Dois / Três' },
+          { fr: "Un café, s'il vous plaît", pt: 'Um café, por favor' },
+          { fr: 'Deux croissants', pt: 'Dois croissants' },
+          { fr: "C'est combien ?", pt: 'Quanto custa?' }
+        ],
+        questions: [
+          { type: 'qcm', prompt: 'Como você pede "Dois croissants"?', audio: 'Deux croissants', options: ['Un croissant', 'Deux croissants', 'Trois croissants', 'Cinq croissants'], correctIndex: 1, explanation: '"Deux" = dois. O "x" final é mudo!' },
+          { type: 'qcm', prompt: 'O que significa "C\'est combien ?"', audio: "C'est combien ?", options: ['Onde fica?', 'Quanto custa?', 'Qual o seu nome?', 'Está bom?'], correctIndex: 1, explanation: '"C\'est combien ?" serve para perguntar o preço.' },
+          { type: 'text', prompt: 'Escreva o número "3" por extenso em francês:', audio: 'Trois', acceptedAnswers: ['Trois'], explanation: '3 em francês escreve-se "Trois" (pronuncia-se "truá").' }
+        ]
+      },
+      {
+        id: 'l4',
+        tier: 3,
+        prereqId: 'l3',
+        cefr: 'A1+',
+        icon: '🍽️',
+        title: 'No Restaurante',
+        description: 'Pedir o cardápio, elogiar a comida e pedir a conta.',
+        xp: 75,
+        content: 'No restaurante francês, "la carte" é o cardápio e "l\'addition" é a conta.\nPara elogiar: "C\'est délicieux !" (Está delicioso!).',
+        vocab: [
+          { fr: 'La carte', pt: 'O cardápio' },
+          { fr: "Une carafe d'eau", pt: 'Uma jarra de água (grátis)' },
+          { fr: "C'est délicieux", pt: 'Está delicioso' },
+          { fr: "L'addition, s'il vous plaît", pt: 'A conta, por favor' }
+        ],
+        questions: [
+          { type: 'qcm', prompt: 'Como pedir "A conta, por favor"?', audio: "L'addition, s'il vous plaît", options: ['La carte, s\'il vous plaît', "L'addition, s'il vous plaît", 'Un café, s\'il vous plaît', 'Au revoir'], correctIndex: 1, explanation: '"L\'addition" significa a conta.' },
+          { type: 'text', prompt: 'Complete: "C\'est ..." (Está delicioso):', audio: "C'est délicieux", acceptedAnswers: ['délicieux', "C'est délicieux"], explanation: '"C\'est délicieux" é um ótimo elogio ao chef!' },
+          { type: 'qcm', prompt: 'O que é "Une carafe d\'eau" na França?', audio: "Une carafe d'eau", options: ['Um vinho tinto', 'Uma sobremesa', 'Uma jarra de água', 'Um prato principal'], correctIndex: 2, explanation: 'Nos restaurantes franceses, a "carafe d\'eau" é gratuita.' }
+        ]
+      },
+      {
+        id: 'l5',
+        tier: 3,
+        prereqId: 'l2',
+        cefr: 'A1+',
+        icon: '👨‍👩‍👧‍👦',
+        title: 'A Família',
+        description: 'Falar sobre pais, irmãos e amigos usando possessivos (mon/ma).',
+        xp: 75,
+        content: 'Em francês, usamos "mon" (meu) para masculino e "ma" (minha) para feminino.\nEx: Mon père (meu pai), Ma mère (minha mãe), Mon frère (meu irmão), Ma sœur (minha irmã).',
+        vocab: [
+          { fr: 'Mon père', pt: 'Meu pai' },
+          { fr: 'Ma mère', pt: 'Minha mãe' },
+          { fr: 'Mon frère', pt: 'Meu irmão' },
+          { fr: 'Ma sœur', pt: 'Minha irmã' }
+        ],
+        questions: [
+          { type: 'qcm', prompt: 'Como se diz "Minha mãe" em francês?', audio: 'Ma mère', options: ['Mon père', 'Ma mère', 'Ma sœur', 'Mon frère'], correctIndex: 1, explanation: '"Mère" é feminino, por isso usamos "Ma mère".' },
+          { type: 'text', prompt: 'Escreva "Meu irmão" em francês:', audio: 'Mon frère', acceptedAnswers: ['Mon frère'], explanation: '"Frère" significa irmão.' },
+          { type: 'qcm', prompt: 'Qual a tradução de "Ma sœur"?', audio: 'Ma sœur', options: ['Minha tia', 'Minha mãe', 'Minha irmã', 'Minha amiga'], correctIndex: 2, explanation: '"Sœur" significa irmã.' }
+        ]
+      },
+      {
+        id: 'l6',
+        tier: 4,
+        prereqId: 'l4',
+        cefr: 'A2',
+        icon: '🎭',
+        title: 'Falsos Amigos (PT/FR)',
+        description: 'Evite armadilhas clássicas entre o português e o francês!',
+        xp: 100,
+        content: 'Cuidado com os "faux amis"!\n• "Attendre" = Esperar (e não atender!)\n• "Bientôt" = Em breve\n• "Bureau" = Escritório / Mesa (e não burro!)\n• "Entendre" = Ouvir (e não entender!)',
+        vocab: [
+          { fr: 'Attendre', pt: 'Esperar' },
+          { fr: 'Entendre', pt: 'Ouvir / Escutar' },
+          { fr: 'Le bureau', pt: 'O escritório' },
+          { fr: 'Bientôt', pt: 'Em breve / Logo' }
+        ],
+        questions: [
+          { type: 'qcm', prompt: 'O que significa o verbo "Attendre" em francês?', audio: 'Attendre', options: ['Atender o telefone', 'Esperar', 'Entender', 'Ajudar'], correctIndex: 1, explanation: '"Attendre" significa esperar! ("J\'attends le bus" = Eu espero o ônibus).' },
+          { type: 'qcm', prompt: 'Se um francês diz "Je suis au bureau", onde ele está?', audio: 'Je suis au bureau', options: ['No banheiro', 'Na escola', 'No escritório', 'Na praia'], correctIndex: 2, explanation: '"Bureau" significa escritório ou escrivaninha.' },
+          { type: 'text', prompt: 'Escreva "Em breve" em francês:', audio: 'Bientôt', acceptedAnswers: ['Bientôt'], explanation: '"À bientôt !" significa "Até breve!".' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & FIREBASE SETUP
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let fbUser = null;
+    let useFirebase = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'falafrancais-unifor';
+
+    let lessons = [];
+    let users = []; // Array of Unifor student accounts
+    let currentUser = null;
+    let pendingRegisterPhoto = '';
+
+    let currentMode = 'student';
+    let selectedAdminLessonId = null;
+    let activeLesson = null;
+    let currentQuestionIndex = 0;
+    let quizCorrectCount = 0;
+    let questionAnswered = false;
+    let modalConfirmCallback = null;
+
+    // Default SVG Avatar generator (no external URL dependency)
+    function getDefaultAvatar(name) {
+      const initials = (name || 'UF').trim().split(/\s+/).map(w => w[0]).join('').substring(0, 2).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#4F46E5"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="76" font-weight="700">${initials}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    async function initStorage() {
+      const pill = document.getElementById('storage-status-pill');
+      const footerInfo = document.getElementById('footer-storage-info');
+
+      // Load local fallback first for instant render
+      loadFromLocalStorage();
+
+      // Try Firebase if __firebase_config is provided in environment
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          // RULE 3: Auth before queries
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          fbUser = auth.currentUser;
+          useFirebase = true;
+
+          if (pill) pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Firebase Cloud Ativo</span>';
+          if (footerInfo) footerInfo.textContent = 'Sincronizado com Firebase Firestore';
+
+          subscribeFirebaseData();
+        } catch (err) {
+          console.warn('Firebase fallback to localStorage:', err);
+          useFirebase = false;
+          if (pill) pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-300"></span><span>Modo Local (GitHub Pages Ready)</span>';
+          if (footerInfo) footerInfo.textContent = 'Modo Local (localStorage) • Pronto para GitHub Pages';
+        }
+      } else {
+        useFirebase = false;
+        if (pill) pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Modo Local (GitHub Pages Ready)</span>';
+        if (footerInfo) footerInfo.textContent = 'Modo Local (localStorage) • Pronto para GitHub Pages';
+      }
+
+      restoreSession();
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const savedLessons = localStorage.getItem(STORAGE_KEYS.LESSONS);
+        lessons = savedLessons ? JSON.parse(savedLessons) : JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+        if (!Array.isArray(lessons) || lessons.length === 0) lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+      } catch {
+        lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+      }
+
+      try {
+        const savedUsers = localStorage.getItem(STORAGE_KEYS.USERS);
+        users = savedUsers ? JSON.parse(savedUsers) : [];
+        if (!Array.isArray(users)) users = [];
+      } catch {
+        users = [];
+      }
+    }
+
+    function subscribeFirebaseData() {
+      if (!useFirebase || !fbUser) return;
+
+      // RULE 1 & 2: Strict path, simple collection query, with error callback
+      const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'unifor_users');
+      onSnapshot(usersCol, (snap) => {
+        const remoteUsers = [];
+        snap.forEach(d => remoteUsers.push(d.data()));
+        if (remoteUsers.length > 0) {
+          users = remoteUsers;
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+          if (currentUser) {
+            const refreshed = users.find(u => u.id === currentUser.id);
+            if (refreshed) {
+              currentUser = refreshed;
+              updateHUD();
+              if (currentMode === 'profile') renderProfileView();
+            }
+          }
+          if (currentMode === 'admin') renderAdminStudents();
+        }
+      }, (err) => console.warn('Firestore users listener error:', err));
+
+      const catalogDoc = doc(db, 'artifacts', appId, 'public', 'data', 'falafrancais_config', 'lessons_catalog');
+      onSnapshot(catalogDoc, (snap) => {
+        if (snap.exists() && Array.isArray(snap.data().lessons) && snap.data().lessons.length > 0) {
+          lessons = snap.data().lessons;
+          localStorage.setItem(STORAGE_KEYS.LESSONS, JSON.stringify(lessons));
+          if (currentUser) {
+            if (currentMode === 'student' && !activeLesson) renderStudentPath();
+            if (currentMode === 'profile') renderProfileView();
+            if (currentMode === 'admin') renderAdminView();
+          }
+        }
+      }, (err) => console.warn('Firestore lessons listener error:', err));
+    }
+
+    async function persistUser(userObj) {
+      const idx = users.findIndex(u => u.id === userObj.id);
+      if (idx >= 0) users[idx] = userObj;
+      else users.push(userObj);
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+
+      if (useFirebase && fbUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'unifor_users', userObj.id);
+          await setDoc(ref, userObj);
+        } catch (err) {
+          console.warn('Firestore save user error:', err);
+        }
+      }
+    }
+
+    async function persistLessons() {
+      localStorage.setItem(STORAGE_KEYS.LESSONS, JSON.stringify(lessons));
+      if (useFirebase && fbUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'falafrancais_config', 'lessons_catalog');
+          await setDoc(ref, { lessons, updatedAt: new Date().toISOString() });
+        } catch (err) {
+          console.warn('Firestore save lessons error:', err);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. AUTHENTICATION & PHOTO RESIZING (CANVAS 200x200)
+    // =========================================================================
+    window.switchAuthTab = function(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin
+        ? 'py-2 rounded-lg text-sm font-bold bg-white text-indigo-600 shadow-sm transition'
+        : 'py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('auth-tab-register').className = !isLogin
+        ? 'py-2 rounded-lg text-sm font-bold bg-white text-indigo-600 shadow-sm transition'
+        : 'py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+    };
+
+    window.handlePhotoUpload = function(event, target) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = 200;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          // Center crop square
+          const minDim = Math.min(img.width, img.height);
+          const sx = (img.width - minDim) / 2;
+          const sy = (img.height - minDim) / 2;
+          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+
+          if (target === 'register') {
+            pendingRegisterPhoto = dataUrl;
+            const prev = document.getElementById('reg-photo-preview');
+            prev.src = dataUrl;
+            prev.classList.remove('hidden');
+            document.getElementById('reg-photo-placeholder').classList.add('hidden');
+          } else if (target === 'profile' && currentUser) {
+            currentUser.photoDataUrl = dataUrl;
+            persistUser(currentUser);
+            updateHUD();
+            renderProfileView();
+            showToast('Foto de perfil atualizada!', 'success');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.handleRegister = async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const matricula = document.getElementById('reg-matricula').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+
+      if (!name || !matricula || !email || !password) {
+        showToast('Preencha todos os campos obrigatórios.', 'warning');
+        return;
+      }
+
+      const duplicate = users.find(u => u.email.toLowerCase() === email || u.matricula === matricula);
+      if (duplicate) {
+        showToast('Já existe uma conta com este e-mail ou Matrícula Unifor.', 'error');
+        return;
+      }
+
+      const newUser = {
+        id: 'u_' + Date.now(),
+        name,
+        matricula,
+        email,
+        password,
+        photoDataUrl: pendingRegisterPhoto || getDefaultAvatar(name),
+        xp: 0,
+        elo: 1000,
+        completedLessons: {},
+        unlockAll: false,
+        createdAt: new Date().toISOString()
+      };
+
+      await persistUser(newUser);
+      pendingRegisterPhoto = '';
+      enterApp(newUser);
+      showToast(`Bem-vindo(a), ${name}! Conta Unifor criada.`, 'success');
+    };
+
+    window.handleLogin = function(e) {
+      e.preventDefault();
+      const iden = document.getElementById('login-identifier').value.trim().toLowerCase();
+      const pwd = document.getElementById('login-password').value;
+
+      const found = users.find(u => (u.email.toLowerCase() === iden || u.matricula.toLowerCase() === iden) && u.password === pwd);
+      if (!found) {
+        showToast('E-mail/Matrícula ou senha incorretos.', 'error');
+        return;
+      }
+      enterApp(found);
+      showToast(`Olá novamente, ${found.name}!`, 'success');
+    };
+
+    window.quickDemoLogin = async function() {
+      let demo = users.find(u => u.matricula === '2310452');
+      if (!demo) {
+        demo = {
+          id: 'u_demo_unifor',
+          name: 'Ana Beatriz (Demo)',
+          matricula: '2310452',
+          email: 'ana.demo@edu.unifor.br',
+          password: 'demo',
+          photoDataUrl: getDefaultAvatar('Ana Beatriz'),
+          xp: 110,
+          elo: 1045,
+          completedLessons: { l1: 100, l2: 85 },
+          unlockAll: false,
+          createdAt: new Date().toISOString()
+        };
+        await persistUser(demo);
+      }
+      enterApp(demo);
+      showToast('Modo demonstração ativado!', 'info');
+    };
+
+    window.quickAdminLogin = async function() {
+      await window.quickDemoLogin();
+      window.switchMode('admin');
+    };
+
+    function restoreSession() {
+      const uid = localStorage.getItem(STORAGE_KEYS.SESSION);
+      if (uid) {
+        const found = users.find(u => u.id === uid);
+        if (found) {
+          enterApp(found);
+          return;
+        }
+      }
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('app-shell').classList.add('hidden');
+    }
+
+    function enterApp(user) {
+      currentUser = user;
+      localStorage.setItem(STORAGE_KEYS.SESSION, user.id);
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('admin-unlock-toggle').checked = !!currentUser.unlockAll;
+      updateHUD();
+      window.switchMode('student');
+    }
+
+    window.logout = function() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showToast('Você saiu da sua conta.', 'info');
+    };
+
+    // =========================================================================
+    // 4. GAMIFICATION, ELO RANKS & HUD
+    // =========================================================================
+    function getEloRank(elo) {
+      if (elo >= 1450) return { title: 'Maître Platine', short: 'Platine', classes: 'bg-cyan-50 text-cyan-700 border-cyan-200' };
+      if (elo >= 1250) return { title: 'Intermédiaire Or', short: 'Or', classes: 'bg-amber-50 text-amber-700 border-amber-300' };
+      if (elo >= 1100) return { title: 'Apprenti Argent', short: 'Argent', classes: 'bg-slate-100 text-slate-700 border-slate-300' };
+      return { title: 'Débutant Bronze', short: 'Bronze', classes: 'bg-orange-50 text-orange-700 border-orange-200' };
+    }
+
+    function getStarsForScore(score) {
+      if (score >= 95) return 3;
+      if (score >= 80) return 2;
+      if (score >= 70) return 1;
+      return 0;
+    }
+
+    function updateHUD() {
+      if (!currentUser) return;
+      const level = Math.floor(currentUser.xp / 100) + 1;
+      const xpInLevel = currentUser.xp % 100;
+
+      document.getElementById('hud-level-badge').textContent = `N${level}`;
+      document.getElementById('hud-level-text').textContent = `Nível ${level}`;
+      document.getElementById('hud-xp-text').textContent = `${currentUser.xp} XP`;
+      document.getElementById('hud-xp-bar').style.width = `${xpInLevel}%`;
+
+      const rank = getEloRank(currentUser.elo);
+      const eloBadge = document.getElementById('hud-elo-badge');
+      eloBadge.className = `flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-lg border ${rank.classes}`;
+      document.getElementById('hud-elo-text').textContent = `${rank.short} • ${currentUser.elo}`;
+
+      document.getElementById('hud-avatar').src = currentUser.photoDataUrl || getDefaultAvatar(currentUser.name);
+
+      const testBanner = document.getElementById('test-mode-banner');
+      testBanner.classList.toggle('hidden', !currentUser.unlockAll);
+      testBanner.classList.toggle('inline-flex', !!currentUser.unlockAll);
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & LESSON UNLOCK LOGIC
+    // =========================================================================
+    window.switchMode = function(mode) {
+      currentMode = mode;
+      ['student', 'profile', 'admin'].forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        const active = m === mode;
+        tab.className = active
+          ? 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-white text-indigo-600 shadow-sm'
+          : 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        view.classList.toggle('hidden', !active);
+      });
+
+      if (mode === 'student') renderStudentPath();
+      if (mode === 'profile') renderProfileView();
+      if (mode === 'admin') renderAdminView();
+    };
+
+    function isLessonUnlocked(lesson) {
+      if (!currentUser) return false;
+      if (currentUser.unlockAll || !lesson.prereqId) return true;
+      const prereqScore = (currentUser.completedLessons || {})[lesson.prereqId] || 0;
+      return prereqScore >= 70;
+    }
+
+    // =========================================================================
+    // 6. STUDENT LEARNING PATH (GROUPED BY TIER)
+    // =========================================================================
+    function renderStudentPath() {
+      const container = document.getElementById('lessons-path-container');
+      container.innerHTML = '';
+
+      const tiers = [...new Set(lessons.map(l => Number(l.tier) || 1))].sort((a, b) => a - b);
+      tiers.forEach(tier => {
+        const tierLessons = lessons.filter(l => (Number(l.tier) || 1) === tier);
+        const section = document.createElement('div');
+        section.innerHTML = `
+          <div class="flex items-center gap-3 mb-3.5">
+            <span class="px-3 py-1 rounded-full bg-slate-200/80 text-slate-700 text-xs font-extrabold uppercase tracking-wider">Palier ${tier}</span>
+            <div class="h-px flex-1 bg-slate-200"></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="tier-grid-${tier}"></div>
+        `;
+        container.appendChild(section);
+
+        const grid = section.querySelector(`#tier-grid-${tier}`);
+        tierLessons.forEach(lesson => {
+          const bestScore = (currentUser.completedLessons || {})[lesson.id] || 0;
+          const isCompleted = bestScore >= 70;
+          const unlocked = isLessonUnlocked(lesson);
+          const stars = getStarsForScore(bestScore);
+          const starsHtml = stars > 0 ? '⭐'.repeat(stars) + '<span class="opacity-25">' + '⭐'.repeat(3 - stars) + '</span>' : '';
+
+          const card = document.createElement('div');
+          card.className = `rounded-2xl border p-5 flex flex-col justify-between transition-all ${
+            isCompleted ? 'bg-white border-emerald-200 hover:border-emerald-400 hover:shadow-md cursor-pointer'
+            : unlocked ? 'bg-white border-indigo-200 ring-2 ring-indigo-500/10 hover:border-indigo-400 hover:shadow-md cursor-pointer'
+            : 'bg-slate-50/80 border-slate-200 opacity-75'
+          }`;
+          if (unlocked) card.onclick = (e) => { if (e.target.tagName !== 'BUTTON') window.openLesson(lesson.id); };
+
+          const prereqLesson = lessons.find(l => l.id === lesson.prereqId);
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">${lesson.icon || '📘'}</span>
+                  <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-bold">${escapeHtml(lesson.cefr || 'A1')}</span>
+                </div>
+                ${isCompleted
+                  ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ ${bestScore}%</span>`
+                  : unlocked
+                    ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">▶ Disponível</span>`
+                    : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">🔒 Bloqueada</span>`
+                }
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-1">${escapeHtml(lesson.title)}</h3>
+              <p class="text-sm text-slate-600 mb-3">${escapeHtml(lesson.description || '')}</p>
+              ${starsHtml ? `<div class="text-sm mb-3">${starsHtml}</div>` : ''}
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-3 pt-3 border-t border-slate-100">
+                <span>❓ ${lesson.questions.length} questões</span>
+                <span class="text-amber-600 font-bold">⚡ +${lesson.xp} XP</span>
+              </div>
+              ${unlocked
+                ? `<button onclick="openLesson('${lesson.id}')" class="w-full py-2.5 rounded-xl ${isCompleted ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700' : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm'} font-bold text-sm transition">${isCompleted ? 'Refazer Lição' : 'Começar Lição ▶'}</button>`
+                : `<button disabled class="w-full py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed">Requer: ${escapeHtml(prereqLesson ? prereqLesson.title : 'Palier anterior')}</button>`
+              }
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. PROFILE PAGE & INTERACTIVE SVG SKILL TREE
+    // =========================================================================
+    function renderProfileView() {
+      if (!currentUser) return;
+      const level = Math.floor(currentUser.xp / 100) + 1;
+      const xpInLevel = currentUser.xp % 100;
+      const rank = getEloRank(currentUser.elo);
+
+      document.getElementById('profile-avatar').src = currentUser.photoDataUrl || getDefaultAvatar(currentUser.name);
+      document.getElementById('profile-name').textContent = currentUser.name;
+      document.getElementById('profile-matricula').textContent = currentUser.matricula;
+      document.getElementById('profile-email').textContent = currentUser.email;
+
+      const rankBadge = document.getElementById('profile-rank-badge');
+      rankBadge.className = `px-3 py-1 rounded-full text-xs font-bold border ${rank.classes}`;
+      rankBadge.textContent = `🏆 ${rank.title}`;
+
+      document.getElementById('profile-level-label').textContent = `Nível ${level}`;
+      document.getElementById('profile-xp-next').textContent = `${xpInLevel} / 100 XP para o Nível ${level + 1}`;
+      document.getElementById('profile-xp-bar').style.width = `${xpInLevel}%`;
+
+      const scores = Object.values(currentUser.completedLessons || {}).filter(s => s >= 70);
+      const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) + '%' : '—';
+
+      document.getElementById('stat-xp').textContent = `${currentUser.xp} XP`;
+      document.getElementById('stat-elo').textContent = currentUser.elo;
+      document.getElementById('stat-completed').textContent = `${scores.length} / ${lessons.length}`;
+      document.getElementById('stat-avg-score').textContent = avg;
+
+      renderSkillTree();
+    }
+
+    function renderSkillTree() {
+      const tiersContainer = document.getElementById('skill-tree-tiers');
+      tiersContainer.innerHTML = '';
+      document.getElementById('tree-node-detail').classList.add('hidden');
+
+      const tiers = [...new Set(lessons.map(l => Number(l.tier) || 1))].sort((a, b) => a - b);
+      tiers.forEach(tier => {
+        const tierLessons = lessons.filter(l => (Number(l.tier) || 1) === tier);
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-around gap-6';
+
+        tierLessons.forEach(lesson => {
+          const bestScore = (currentUser.completedLessons || {})[lesson.id] || 0;
+          const isCompleted = bestScore >= 70;
+          const unlocked = isLessonUnlocked(lesson);
+          const stars = getStarsForScore(bestScore);
+
+          const node = document.createElement('button');
+          node.type = 'button';
+          node.id = `tree-node-${lesson.id}`;
+          node.dataset.lessonId = lesson.id;
+          node.onclick = () => showTreeNodeDetail(lesson, isCompleted, unlocked, bestScore);
+
+          let styleClasses = '';
+          if (isCompleted) {
+            styleClasses = 'bg-emerald-50 border-emerald-400 text-emerald-950 hover:scale-105 shadow-md shadow-emerald-500/10';
+          } else if (unlocked) {
+            styleClasses = 'bg-indigo-50 border-indigo-500 text-indigo-950 hover:scale-105 node-available shadow-md';
+          } else {
+            styleClasses = 'bg-slate-100 border-slate-300 text-slate-400 opacity-75 cursor-not-allowed';
+          }
+
+          node.className = `relative w-44 sm:w-48 p-3.5 rounded-2xl border-2 text-center transition-all flex flex-col items-center ${styleClasses}`;
+          node.innerHTML = `
+            <span class="absolute -top-2.5 -right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isCompleted ? 'bg-emerald-600 text-white' : unlocked ? 'bg-indigo-600 text-white' : 'bg-slate-400 text-white'} shadow-xs">
+              ${escapeHtml(lesson.cefr || 'A1')}
+            </span>
+            <div class="text-2xl mb-1">${unlocked ? (lesson.icon || '📘') : '🔒'}</div>
+            <div class="font-bold text-xs sm:text-sm leading-tight">${escapeHtml(lesson.title)}</div>
+            <div class="mt-1.5 text-[11px] font-bold">
+              ${isCompleted
+                ? `<span class="text-amber-500">${'⭐'.repeat(stars)}</span> <span class="text-emerald-700 ml-1">${bestScore}%</span>`
+                : unlocked
+                  ? `<span class="text-indigo-600">Disponível • +${lesson.xp} XP</span>`
+                  : `<span class="text-slate-400">Bloqueada</span>`
+              }
+            </div>
+          `;
+          row.appendChild(node);
+        });
+
+        tiersContainer.appendChild(row);
+      });
+
+      // Draw SVG connecting lines after layout settles
+      requestAnimationFrame(drawSkillTreeLines);
+    }
+
+    function drawSkillTreeLines() {
+      const svg = document.getElementById('skill-tree-svg');
+      const wrapper = document.getElementById('skill-tree-wrapper');
+      if (!svg || !wrapper) return;
+      svg.innerHTML = '';
+
+      const wrapRect = wrapper.getBoundingClientRect();
+      lessons.forEach(lesson => {
+        if (!lesson.prereqId) return;
+        const fromEl = document.getElementById(`tree-node-${lesson.prereqId}`);
+        const toEl = document.getElementById(`tree-node-${lesson.id}`);
+        if (!fromEl || !toEl) return;
+
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+
+        const x1 = r1.left + r1.width / 2 - wrapRect.left;
+        const y1 = r1.bottom - wrapRect.top;
+        const x2 = r2.left + r2.width / 2 - wrapRect.left;
+        const y2 = r2.top - wrapRect.top;
+
+        const midY = (y1 + y2) / 2;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+
+        const prereqDone = ((currentUser.completedLessons || {})[lesson.prereqId] || 0) >= 70;
+        const thisDone = ((currentUser.completedLessons || {})[lesson.id] || 0) >= 70;
+        path.setAttribute('stroke', thisDone ? '#10B981' : prereqDone ? '#4F46E5' : '#CBD5E1');
+        path.setAttribute('stroke-width', thisDone || prereqDone ? '3.5' : '2.5');
+        if (!prereqDone) path.setAttribute('stroke-dasharray', '6 5');
+        svg.appendChild(path);
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentMode === 'profile') drawSkillTreeLines();
+    });
+
+    function showTreeNodeDetail(lesson, isCompleted, unlocked, bestScore) {
+      const drawer = document.getElementById('tree-node-detail');
+      drawer.classList.remove('hidden');
+      document.getElementById('detail-icon').textContent = lesson.icon || '📘';
+      document.getElementById('detail-cefr').textContent = `Palier ${lesson.tier} • ${lesson.cefr || 'A1'}`;
+      document.getElementById('detail-title').textContent = lesson.title;
+      document.getElementById('detail-desc').textContent = lesson.description || '';
+
+      const statusEl = document.getElementById('detail-status');
+      const btn = document.getElementById('detail-launch-btn');
+
+      if (isCompleted) {
+        statusEl.textContent = `✅ Concluída (Melhor nota: ${bestScore}%)`;
+        statusEl.className = 'text-xs font-bold text-emerald-600';
+        btn.disabled = false;
+        btn.textContent = 'Refazer Lição ▶';
+        btn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition';
+        btn.onclick = () => { window.switchMode('student'); window.openLesson(lesson.id); };
+      } else if (unlocked) {
+        statusEl.textContent = `▶ Disponível (+${lesson.xp} XP)`;
+        statusEl.className = 'text-xs font-bold text-indigo-600';
+        btn.disabled = false;
+        btn.textContent = 'Iniciar Lição ▶';
+        btn.className = 'px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition';
+        btn.onclick = () => { window.switchMode('student'); window.openLesson(lesson.id); };
+      } else {
+        const prereq = lessons.find(l => l.id === lesson.prereqId);
+        statusEl.textContent = `🔒 Bloqueada (Conclua "${prereq ? prereq.title : 'a lição anterior'}" com ≥70%)`;
+        statusEl.className = 'text-xs font-bold text-slate-500';
+        btn.disabled = true;
+        btn.textContent = 'Bloqueada 🔒';
+        btn.className = 'px-5 py-2.5 rounded-xl bg-slate-200 text-slate-500 text-sm font-bold cursor-not-allowed';
+        btn.onclick = null;
+      }
+    }
+
+    // =========================================================================
+    // 8. ACTIVE LESSON, QUIZ & SPEECH SYNTHESIS
+    // =========================================================================
+    window.speakFrench = function(text, rate = 0.95) {
+      if (!text || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'fr-FR';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    };
+
+    window.openLesson = function(lessonId) {
+      const lesson = lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+      activeLesson = lesson;
+      currentQuestionIndex = 0;
+      quizCorrectCount = 0;
+
+      document.getElementById('student-path-view').classList.add('hidden');
+      document.getElementById('student-lesson-view').classList.remove('hidden');
+      document.getElementById('active-lesson-level').textContent = `Palier ${lesson.tier} • ${lesson.cefr || 'A1'}`;
+      document.getElementById('active-lesson-title').textContent = lesson.title;
+      document.getElementById('course-icon').textContent = lesson.icon || '📖';
+
+      document.getElementById('lesson-step-course').classList.remove('hidden');
+      document.getElementById('lesson-step-quiz').classList.add('hidden');
+      document.getElementById('lesson-step-result').classList.add('hidden');
+      document.getElementById('course-content-text').textContent = lesson.content || '';
+
+      const vocabList = document.getElementById('course-vocab-list');
+      vocabList.innerHTML = '';
+      (lesson.vocab || []).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-white';
+        div.innerHTML = `
+          <div>
+            <div class="font-bold text-slate-900 text-sm">${escapeHtml(item.fr)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(item.pt)}</div>
+          </div>
+          <div class="flex items-center gap-1 flex-shrink-0">
+            <button type="button" onclick="speakFrench('${escapeAttr(item.fr)}', 0.95)" class="w-8 h-8 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm" title="Normal">🔊</button>
+            <button type="button" onclick="speakFrench('${escapeAttr(item.fr)}', 0.62)" class="w-8 h-8 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 flex items-center justify-center text-xs" title="Devagar">🐢</button>
+          </div>
+        `;
+        vocabList.appendChild(div);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.closeLesson = function() {
+      activeLesson = null;
+      document.getElementById('student-lesson-view').classList.add('hidden');
+      document.getElementById('student-path-view').classList.remove('hidden');
+      renderStudentPath();
+    };
+
+    window.startQuiz = function() {
+      if (!activeLesson || !activeLesson.questions.length) {
+        showToast('Esta lição ainda não possui questões.', 'warning');
+        return;
+      }
+      currentQuestionIndex = 0;
+      quizCorrectCount = 0;
+      document.getElementById('lesson-step-course').classList.add('hidden');
+      document.getElementById('lesson-step-quiz').classList.remove('hidden');
+      renderQuestion();
+    };
+
+    function renderQuestion() {
+      questionAnswered = false;
+      const q = activeLesson.questions[currentQuestionIndex];
+      const total = activeLesson.questions.length;
+
+      document.getElementById('quiz-progress-label').textContent = `Questão ${currentQuestionIndex + 1} de ${total}`;
+      document.getElementById('quiz-score-live').textContent = `Acertos: ${quizCorrectCount}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+      document.getElementById('quiz-question-prompt').textContent = q.prompt;
+
+      const audioCtrl = document.getElementById('quiz-audio-controls');
+      audioCtrl.classList.toggle('hidden', !q.audio);
+
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const qcm = document.getElementById('quiz-qcm-container');
+      const txt = document.getElementById('quiz-text-container');
+
+      if (q.type === 'qcm') {
+        qcm.classList.remove('hidden');
+        txt.classList.add('hidden');
+        qcm.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `qcm-opt-${idx}`;
+          btn.onclick = () => submitQCMAnswer(idx);
+          btn.className = 'w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 font-semibold text-slate-800 transition flex items-center gap-3';
+          btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">${String.fromCharCode(65 + idx)}</span><span>${escapeHtml(opt)}</span>`;
+          qcm.appendChild(btn);
+        });
+      } else {
+        qcm.classList.add('hidden');
+        txt.classList.remove('hidden');
+        const input = document.getElementById('quiz-text-input');
+        input.value = '';
+        input.disabled = false;
+        input.className = 'flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-base font-medium text-slate-900 transition';
+        document.getElementById('quiz-text-submit-btn').disabled = false;
+        setTimeout(() => input.focus(), 50);
+      }
+    }
+
+    window.playCurrentQuestionAudio = function(rate) {
+      if (!activeLesson) return;
+      const q = activeLesson.questions[currentQuestionIndex];
+      if (q && q.audio) window.speakFrench(q.audio, rate);
+    };
+
+    function submitQCMAnswer(idx) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+      const q = activeLesson.questions[currentQuestionIndex];
+      const ok = idx === q.correctIndex;
+      if (ok) quizCorrectCount++;
+
+      q.options.forEach((_, i) => {
+        const b = document.getElementById(`qcm-opt-${i}`);
+        b.disabled = true;
+        if (i === q.correctIndex) b.className = 'w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-900 flex items-center gap-3';
+        else if (i === idx && !ok) b.className = 'w-full text-left px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-rose-900 flex items-center gap-3';
+        else b.className = 'w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-100 bg-slate-50 text-slate-400 flex items-center gap-3 opacity-60';
+      });
+      showFeedback(ok, q.explanation, null);
+    }
+
+    window.submitTextAnswer = function() {
+      if (questionAnswered) return;
+      const input = document.getElementById('quiz-text-input');
+      const raw = input.value.trim();
+      if (!raw) return showToast('Digite uma resposta.', 'warning');
+
+      questionAnswered = true;
+      input.disabled = true;
+      document.getElementById('quiz-text-submit-btn').disabled = true;
+
+      const q = activeLesson.questions[currentQuestionIndex];
+      const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+      const noAcc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+      let exact = false, accMatch = null;
+      for (const a of (q.acceptedAnswers || [])) {
+        if (norm(raw) === norm(a)) { exact = true; break; }
+        if (noAcc(norm(raw)) === noAcc(norm(a))) accMatch = a;
+      }
+      const ok = exact || !!accMatch;
+      if (ok) {
+        quizCorrectCount++;
+        input.className = 'flex-1 px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-base font-bold text-emerald-900';
+      } else {
+        input.className = 'flex-1 px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-base font-bold text-rose-900';
+      }
+      const note = (!exact && accMatch) ? `Atenção aos acentos: "${accMatch}"` : (!ok ? `Resposta esperada: "${(q.acceptedAnswers || [])[0] || ''}"` : null);
+      showFeedback(ok, q.explanation, note);
+    };
+
+    function showFeedback(ok, exp, note) {
+      document.getElementById('quiz-score-live').textContent = `Acertos: ${quizCorrectCount}`;
+      const box = document.getElementById('quiz-feedback-box');
+      box.className = `rounded-xl p-4 sm:p-5 mb-6 border fade-in ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}`;
+      document.getElementById('quiz-feedback-icon').textContent = ok ? '✅' : '❌';
+      document.getElementById('quiz-feedback-title').textContent = ok ? 'Muito bem! Resposta correta.' : 'Ops! Resposta incorreta.';
+      const noteEl = document.getElementById('quiz-feedback-accent-note');
+      if (note) { noteEl.textContent = note; noteEl.classList.remove('hidden'); } else noteEl.classList.add('hidden');
+      document.getElementById('quiz-feedback-explanation').textContent = exp || '';
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      document.getElementById('quiz-next-btn-text').textContent = currentQuestionIndex < activeLesson.questions.length - 1 ? 'Próxima Questão' : 'Ver Resultado';
+    }
+
+    window.nextQuestion = function() {
+      if (currentQuestionIndex < activeLesson.questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        finishLesson();
+      }
+    };
+
+    async function finishLesson() {
+      document.getElementById('lesson-step-quiz').classList.add('hidden');
+      document.getElementById('lesson-step-result').classList.remove('hidden');
+
+      const pct = Math.round((quizCorrectCount / activeLesson.questions.length) * 100);
+      const passed = pct >= 70;
+      const stars = getStarsForScore(pct);
+
+      const oldLevel = Math.floor(currentUser.xp / 100) + 1;
+      const prevBest = (currentUser.completedLessons || {})[activeLesson.id] || 0;
+      const firstPass = prevBest < 70;
+
+      let xpEarned = 0, eloChange = 0;
+      if (passed) {
+        xpEarned = firstPass ? activeLesson.xp : Math.round(activeLesson.xp * 0.25);
+        eloChange = firstPass ? Math.round(20 + (pct - 70) * 0.6) : 5;
+        currentUser.xp += xpEarned;
+        currentUser.elo += eloChange;
+        if (!currentUser.completedLessons) currentUser.completedLessons = {};
+        currentUser.completedLessons[activeLesson.id] = Math.max(prevBest, pct);
+        await persistUser(currentUser);
+        updateHUD();
+      }
+
+      const newLevel = Math.floor(currentUser.xp / 100) + 1;
+      const lvlBanner = document.getElementById('result-levelup-banner');
+      if (newLevel > oldLevel) {
+        document.getElementById('result-new-level').textContent = `Nível ${newLevel}`;
+        lvlBanner.classList.remove('hidden');
+      } else {
+        lvlBanner.classList.add('hidden');
+      }
+
+      document.getElementById('result-stars').innerHTML = passed
+        ? '⭐'.repeat(stars) + '<span class="opacity-20">' + '⭐'.repeat(3 - stars) + '</span>'
+        : '💪';
+      document.getElementById('result-title').textContent = passed ? 'Lição Concluída!' : 'Quase lá!';
+      document.getElementById('result-subtitle').textContent = passed
+        ? 'Parabéns! Sua Árvore de Competências foi atualizada.'
+        : 'Você precisa de pelo menos 70% de acertos para concluir esta lição.';
+      document.getElementById('result-score-pct').textContent = `${pct}%`;
+      document.getElementById('result-xp-earned').textContent = `+${xpEarned}`;
+      document.getElementById('result-elo-change').textContent = eloChange > 0 ? `+${eloChange}` : '0';
+      document.getElementById('result-retry-btn').classList.toggle('hidden', passed);
+    }
+
+    window.restartCurrentLesson = function() {
+      if (activeLesson) window.openLesson(activeLesson.id);
+    };
+
+    // =========================================================================
+    // 9. ADMIN PANEL (LESSONS, QUESTIONS & UNIFOR STUDENTS)
+    // =========================================================================
+    window.switchAdminSubTab = function(sub) {
+      const isLessons = sub === 'lessons';
+      document.getElementById('admin-panel-lessons').classList.toggle('hidden', !isLessons);
+      document.getElementById('admin-panel-students').classList.toggle('hidden', isLessons);
+      document.getElementById('admin-subtab-lessons').className = isLessons
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      document.getElementById('admin-subtab-students').className = !isLessons
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      if (!isLessons) renderAdminStudents();
+    };
+
+    function renderAdminView() {
+      document.getElementById('admin-students-count').textContent = users.length;
+      renderAdminLessonsList();
+      if (selectedAdminLessonId && !lessons.some(l => l.id === selectedAdminLessonId)) selectedAdminLessonId = null;
+      if (!selectedAdminLessonId && lessons.length > 0) selectedAdminLessonId = lessons[0].id;
+      renderAdminEditor();
+      renderAdminStudents();
+    }
+
+    function renderAdminStudents() {
+      document.getElementById('admin-students-count').textContent = users.length;
+      const tbody = document.getElementById('admin-students-tbody');
+      tbody.innerHTML = '';
+      if (users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-400">Aucun étudiant inscrit pour le moment.</td></tr>';
+        return;
+      }
+      users.forEach(u => {
+        const lvl = Math.floor((u.xp || 0) / 100) + 1;
+        const done = Object.values(u.completedLessons || {}).filter(s => s >= 70).length;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80';
+        tr.innerHTML = `
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-3">
+              <img src="${u.photoDataUrl || getDefaultAvatar(u.name)}" class="w-9 h-9 rounded-full object-cover border border-slate-200">
+              <div>
+                <div class="font-bold text-slate-900">${escapeHtml(u.name)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(u.email)}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-3 font-mono font-bold text-indigo-700">${escapeHtml(u.matricula)}</td>
+          <td class="py-3 px-3"><span class="font-bold text-slate-800">Niv. ${lvl}</span> <span class="text-xs text-slate-500">(${u.xp || 0} XP)</span></td>
+          <td class="py-3 px-3 font-bold text-amber-700">${u.elo || 1000}</td>
+          <td class="py-3 px-3 font-semibold text-emerald-700">${done} / ${lessons.length}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAdminLessonsList() {
+      const list = document.getElementById('admin-lessons-list');
+      document.getElementById('admin-lessons-count').textContent = lessons.length;
+      list.innerHTML = '';
+      lessons.forEach(l => {
+        const sel = l.id === selectedAdminLessonId;
+        const div = document.createElement('div');
+        div.className = `p-3 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${sel ? 'bg-indigo-50 border-indigo-300 ring-1 ring-indigo-300' : 'bg-white border-slate-200 hover:bg-slate-50'}`;
+        div.onclick = () => { selectedAdminLessonId = l.id; window.closeQuestionForm(); renderAdminView(); };
+        div.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <span>${l.icon || '📘'}</span>
+              <span class="font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">Palier ${l.tier}</span>
+              <span class="font-bold text-indigo-600">${escapeHtml(l.cefr || 'A1')}</span>
+              <span class="text-slate-400">• ${l.questions.length} Q.</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 truncate mt-1">${escapeHtml(l.title)}</div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    window.createNewLesson = function() {
+      const nl = {
+        id: 'l_' + Date.now(),
+        tier: lessons.length > 0 ? Math.max(...lessons.map(l => Number(l.tier) || 1)) : 1,
+        prereqId: lessons.length > 0 ? lessons[lessons.length - 1].id : '',
+        cefr: 'A1',
+        icon: '✨',
+        title: 'Nova Lição',
+        description: 'Descrição em português...',
+        xp: 50,
+        content: 'Explicações da lição...',
+        vocab: [{ fr: 'Salut', pt: 'Oi' }],
+        questions: []
+      };
+      lessons.push(nl);
+      selectedAdminLessonId = nl.id;
+      persistLessons();
+      renderAdminView();
+      showToast('Nouvelle leçon créée !', 'success');
+    };
+
+    function renderAdminEditor() {
+      const lesson = lessons.find(l => l.id === selectedAdminLessonId);
+      document.getElementById('admin-empty-editor').classList.toggle('hidden', !!lesson);
+      document.getElementById('admin-lesson-editor').classList.toggle('hidden', !lesson);
+      if (!lesson) return;
+
+      document.getElementById('edit-lesson-icon').value = lesson.icon || '📘';
+      document.getElementById('edit-lesson-title').value = lesson.title || '';
+      document.getElementById('edit-lesson-cefr').value = lesson.cefr || 'A1';
+      document.getElementById('edit-lesson-tier').value = lesson.tier || 1;
+      document.getElementById('edit-lesson-xp').value = lesson.xp || 50;
+      document.getElementById('edit-lesson-desc').value = lesson.description || '';
+      document.getElementById('edit-lesson-content').value = lesson.content || '';
+
+      // Populate prereq dropdown
+      const prereqSelect = document.getElementById('edit-lesson-prereq');
+      prereqSelect.innerHTML = '<option value="">Aucune (Départ)</option>';
+      lessons.filter(l => l.id !== lesson.id).forEach(other => {
+        const opt = document.createElement('option');
+        opt.value = other.id;
+        opt.textContent = `Palier ${other.tier} — ${other.title}`;
+        if (lesson.prereqId === other.id) opt.selected = true;
+        prereqSelect.appendChild(opt);
+      });
+
+      renderAdminVocab(lesson);
+      renderAdminQuestions(lesson);
+    }
+
+    window.saveLessonEdits = function() {
+      const lesson = lessons.find(l => l.id === selectedAdminLessonId);
+      if (!lesson) return;
+      lesson.icon = document.getElementById('edit-lesson-icon').value || '📘';
+      lesson.title = document.getElementById('edit-lesson-title').value;
+      lesson.cefr = document.getElementById('edit-lesson-cefr').value;
+      lesson.tier = parseInt(document.getElementById('edit-lesson-tier').value, 10) || 1;
+      lesson.prereqId = document.getElementById('edit-lesson-prereq').value;
+      lesson.xp = parseInt(document.getElementById('edit-lesson-xp').value, 10) || 50;
+      lesson.description = document.getElementById('edit-lesson-desc').value;
+      lesson.content = document.getElementById('edit-lesson-content').value;
+      persistLessons();
+      renderAdminLessonsList();
+    };
+
+    function renderAdminVocab(lesson) {
+      const c = document.getElementById('edit-vocab-list');
+      c.innerHTML = '';
+      (lesson.vocab || []).forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2';
+        row.innerHTML = `
+          <input type="text" value="${escapeAttr(p.fr)}" placeholder="Français" oninput="updateVocab(${idx},'fr',this.value)" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm">
+          <span class="text-slate-400 text-xs">➔</span>
+          <input type="text" value="${escapeAttr(p.pt)}" placeholder="Portugais" oninput="updateVocab(${idx},'pt',this.value)" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm">
+          <button onclick="removeVocab(${idx})" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 text-xs">✕</button>
+        `;
+        c.appendChild(row);
+      });
+    }
+
+    window.addVocabRow = function() {
+      const l = lessons.find(x => x.id === selectedAdminLessonId);
+      if (!l) return;
+      l.vocab.push({ fr: '', pt: '' });
+      persistLessons();
+      renderAdminVocab(l);
+    };
+    window.updateVocab = function(i, f, v) {
+      const l = lessons.find(x => x.id === selectedAdminLessonId);
+      if (l && l.vocab[i]) { l.vocab[i][f] = v; persistLessons(); }
+    };
+    window.removeVocab = function(i) {
+      const l = lessons.find(x => x.id === selectedAdminLessonId);
+      if (l) { l.vocab.splice(i, 1); persistLessons(); renderAdminVocab(l); }
+    };
+
+    window.testSelectedLesson = function() {
+      if (!selectedAdminLessonId) return;
+      window.switchMode('student');
+      window.openLesson(selectedAdminLessonId);
+    };
+
+    window.confirmDeleteSelectedLesson = function() {
+      const l = lessons.find(x => x.id === selectedAdminLessonId);
+      if (!l) return;
+      openModal('Supprimer la leçon', `Supprimer "${l.title}" et toutes ses questions ?`, () => {
+        lessons = lessons.filter(x => x.id !== selectedAdminLessonId);
+        selectedAdminLessonId = lessons.length ? lessons[0].id : null;
+        persistLessons();
+        renderAdminView();
+        showToast('Leçon supprimée.', 'info');
+      });
+    };
+
+    function renderAdminQuestions(lesson) {
+      const c = document.getElementById('admin-questions-list');
+      document.getElementById('admin-questions-count').textContent = lesson.questions.length;
+      c.innerHTML = '';
+      if (!lesson.questions.length) {
+        c.innerHTML = '<p class="text-sm text-slate-400 text-center py-5 bg-slate-50 rounded-xl border border-dashed border-slate-200">Aucune question.</p>';
+        return;
+      }
+      lesson.questions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 flex items-start justify-between gap-3';
+        const ans = q.type === 'qcm' ? `Réponse : <strong>${escapeHtml(q.options[q.correctIndex] || '')}</strong>` : `Accepté : <strong>${escapeHtml((q.acceptedAnswers || []).join(', '))}</strong>`;
+        card.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${q.type === 'qcm' ? 'bg-indigo-100 text-indigo-700' : 'bg-purple-100 text-purple-700'}">${q.type.toUpperCase()}</span>
+              ${q.audio ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[11px] font-bold">🔊 ${escapeHtml(q.audio)}</span>` : ''}
+            </div>
+            <div class="text-sm font-bold text-slate-900">${escapeHtml(q.prompt)}</div>
+            <div class="text-xs text-slate-600 mt-1">${ans}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="openQuestionForm(${idx})" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold">Modifier</button>
+            <button onclick="deleteQuestion(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs">🗑️</button>
+          </div>
+        `;
+        c.appendChild(card);
+      });
+    }
+
+    window.openQuestionForm = function(editIdx = -1) {
+      const form = document.getElementById('admin-question-form');
+      form.classList.remove('hidden');
+      document.getElementById('q-edit-index').value = editIdx;
+      if (editIdx === -1) {
+        document.getElementById('q-form-title').textContent = 'Nouvelle question';
+        document.getElementById('q-type').value = 'qcm';
+        document.getElementById('q-audio').value = '';
+        document.getElementById('q-prompt').value = '';
+        document.getElementById('q-explanation').value = '';
+        for (let i = 0; i < 4; i++) document.getElementById(`q-opt-${i}`).value = '';
+        document.querySelector('input[name="q-correct-radio"][value="0"]').checked = true;
+        document.getElementById('q-accepted-answers').value = '';
+      } else {
+        const q = lessons.find(l => l.id === selectedAdminLessonId).questions[editIdx];
+        document.getElementById('q-form-title').textContent = `Modifier la question #${editIdx + 1}`;
+        document.getElementById('q-type').value = q.type;
+        document.getElementById('q-audio').value = q.audio || '';
+        document.getElementById('q-prompt').value = q.prompt || '';
+        document.getElementById('q-explanation').value = q.explanation || '';
+        if (q.type === 'qcm') {
+          for (let i = 0; i < 4; i++) document.getElementById(`q-opt-${i}`).value = (q.options && q.options[i]) || '';
+          const r = document.querySelector(`input[name="q-correct-radio"][value="${q.correctIndex || 0}"]`);
+          if (r) r.checked = true;
+        } else {
+          document.getElementById('q-accepted-answers').value = (q.acceptedAnswers || []).join(', ');
+        }
+      }
+      window.toggleQuestionTypeFields();
+    };
+
+    window.closeQuestionForm = function() { document.getElementById('admin-question-form').classList.add('hidden'); };
+    window.toggleQuestionTypeFields = function() {
+      const t = document.getElementById('q-type').value;
+      document.getElementById('q-fields-qcm').classList.toggle('hidden', t !== 'qcm');
+      document.getElementById('q-fields-text').classList.toggle('hidden', t !== 'text');
+    };
+
+    window.saveQuestionForm = function() {
+      const l = lessons.find(x => x.id === selectedAdminLessonId);
+      if (!l) return;
+      const type = document.getElementById('q-type').value;
+      const prompt = document.getElementById('q-prompt').value.trim();
+      const audio = document.getElementById('q-audio').value.trim();
+      const explanation = document.getElementById('q-explanation').value.trim();
+      const editIdx = parseInt(document.getElementById('q-edit-index').value, 10);
+      if (!prompt) return showToast("Saisissez l'énoncé.", 'warning');
+
+      const qObj = { type, prompt, audio, explanation };
+      if (type === 'qcm') {
+        const raw = [0, 1, 2, 3].map(i => document.getElementById(`q-opt-${i}`).value.trim());
+        const sel = parseInt(document.querySelector('input[name="q-correct-radio"]:checked').value, 10);
+        const opts = [];
+        let mapped = 0;
+        raw.forEach((o, i) => { if (o) { if (i === sel) mapped = opts.length; opts.push(o); } });
+        if (opts.length < 2 || !raw[sel]) return showToast('Vérifiez les options du QCM.', 'warning');
+        qObj.options = opts;
+        qObj.correctIndex = mapped;
+      } else {
+        const acc = document.getElementById('q-accepted-answers').value.split(',').map(s => s.trim()).filter(Boolean);
+        if (!acc.length) return showToast('Saisissez au moins une réponse acceptée.', 'warning');
+        qObj.acceptedAnswers = acc;
+      }
+
+      if (editIdx === -1) l.questions.push(qObj);
+      else l.questions[editIdx] = qObj;
+
+      persistLessons();
+      window.closeQuestionForm();
+      renderAdminQuestions(l);
+      renderAdminLessonsList();
+      showToast('Question enregistrée !', 'success');
+    };
+
+    window.deleteQuestion = function(idx) {
+      const l = lessons.find(x => x.id === selectedAdminLessonId);
+      if (!l) return;
+      l.questions.splice(idx, 1);
+      persistLessons();
+      renderAdminQuestions(l);
+      renderAdminLessonsList();
+    };
+
+    window.toggleUnlockAll = function(checked) {
+      if (!currentUser) return;
+      currentUser.unlockAll = checked;
+      persistUser(currentUser);
+      updateHUD();
+      showToast(checked ? 'Toutes les leçons débloquées (Mode Test).' : 'Progression normale rétablie.', 'info');
+    };
+
+    window.exportDataJSON = function() {
+      const blob = new Blob([JSON.stringify({ app: 'FalaFrançais Unifor', exportedAt: new Date().toISOString(), lessons }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'falafrancais-lessons.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON exporté pour GitHub !', 'success');
+    };
+
+    window.importDataJSON = function(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const arr = Array.isArray(parsed) ? parsed : parsed.lessons;
+          if (!Array.isArray(arr)) throw new Error();
+          lessons = arr;
+          selectedAdminLessonId = lessons[0]?.id || null;
+          persistLessons();
+          renderAdminView();
+          showToast(`${lessons.length} leçon(s) importée(s) !`, 'success');
+        } catch {
+          showToast('Fichier JSON invalide.', 'error');
+        }
+        e.target.value = '';
+      };
+      r.readAsText(f);
+    };
+
+    // =========================================================================
+    // 10. UI HELPERS (MODAL, TOAST, ESCAPE)
+    // =========================================================================
+    function openModal(title, msg, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = msg;
+      modalConfirmCallback = onConfirm;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+    window.closeModal = function() {
+      document.getElementById('custom-modal').classList.add('hidden');
+      modalConfirmCallback = null;
+    };
+    document.getElementById('modal-confirm-btn').onclick = () => {
+      if (modalConfirmCallback) modalConfirmCallback();
+      window.closeModal();
+    };
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      const colors = { success: 'bg-emerald-600 text-white', warning: 'bg-amber-500 text-white', error: 'bg-rose-600 text-white', info: 'bg-slate-900 text-white' };
+      t.className = `px-4 py-3 rounded-xl shadow-lg text-sm font-semibold fade-in pointer-events-auto ${colors[type] || colors.info}`;
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 3000);
+    }
+
+    function escapeHtml(s) {
+      if (s == null) return '';
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+    function escapeAttr(s) { return escapeHtml(s); }
+
+    window.addEventListener('load', initStorage);
+  </script>
+</body>
+</html>
