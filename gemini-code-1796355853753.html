@@ -1,0 +1,3641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FalaFrançais — Aprenda Francês</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #ef4444;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { background: #eef2f6; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-danger-outline { background: #fff; border-color: #fca5a5; color: var(--danger); }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-soft); }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Inputs */
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.94rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .flex { display: flex; align-items: center; gap: 10px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .mt-1 { margin-top: 8px; }
+    .mt-2 { margin-top: 16px; }
+    .mt-3 { margin-top: 24px; }
+    .mb-1 { margin-bottom: 8px; }
+    .mb-2 { margin-bottom: 16px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .flag-pill {
+      display: inline-flex;
+      width: 28px;
+      height: 20px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    .flag-pill span:nth-child(1) { flex: 1; background: #1d4ed8; }
+    .flag-pill span:nth-child(2) { flex: 1; background: #ffffff; }
+    .flag-pill span:nth-child(3) { flex: 1; background: #dc2626; }
+
+    nav.main-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #334155;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar-lg { width: 82px; height: 82px; font-size: 1.8rem; border-width: 3px; border-color: var(--primary); }
+
+    /* Auth screen */
+    .auth-wrap {
+      max-width: 460px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .auth-tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    /* Password checklist */
+    .pwd-rules {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+    .pwd-rule { display: flex; align-items: center; gap: 6px; color: var(--muted); margin: 3px 0; }
+    .pwd-rule.ok { color: var(--success); font-weight: 600; }
+
+    /* Banners & Toast */
+    .banner {
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .banner-warning { background: var(--warning-soft); border: 1px solid #fcd34d; color: #92400e; }
+    .banner-danger { background: var(--danger-soft); border: 1px solid #fca5a5; color: #991b1b; }
+    .banner-info { background: var(--primary-soft); border: 1px solid #bfdbfe; color: #1e40af; }
+
+    #toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: slideIn 0.2s ease;
+    }
+    .toast.success { background: #15803d; }
+    .toast.error { background: #b91c1c; }
+    @keyframes slideIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* Progress bar */
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Lesson & Challenge Cards */
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .lesson-card:hover:not(.locked) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+    .lesson-card.locked { opacity: 0.62; background: #f8fafc; }
+    .lesson-card.passed { border-color: #86efac; }
+
+    /* Quiz & Challenge Player */
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.correct { border-color: var(--success); background: var(--success-soft); color: #14532d; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
+
+    .passage-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px;
+      font-size: 1.03rem;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      margin: 14px 0;
+    }
+
+    /* Skill Tree */
+    .tree-wrapper {
+      position: relative;
+      overflow-x: auto;
+      padding: 24px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .tree-canvas {
+      position: relative;
+      min-width: 680px;
+    }
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tree-tier {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    .tree-tier:last-child { margin-bottom: 0; }
+    .tier-label {
+      width: 58px;
+      flex-shrink: 0;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tree-nodes {
+      flex: 1;
+      display: flex;
+      justify-content: space-around;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .tree-node {
+      width: 170px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .tree-node:hover:not(.locked) { transform: scale(1.03); border-color: var(--primary); }
+    .tree-node.passed { border-color: var(--success); background: #f0fdf4; }
+    .tree-node.unlocked { border-color: var(--primary); background: #eff6ff; }
+    .tree-node.locked { opacity: 0.55; cursor: not-allowed; background: #f1f5f9; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); font-weight: 700; color: #334155; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+    /* Subtabs */
+    .subtabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
+    .subtab {
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .subtab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    /* Code block */
+    pre.code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .danger-zone {
+      border: 1px solid #fca5a5;
+      background: #fff5f5;
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen" class="container" style="text-align:center; padding-top:90px;">
+    <div style="font-size:2rem; margin-bottom:10px;">🇫🇷</div>
+    <h2>FalaFrançais</h2>
+    <p class="muted mt-1">Conectando ao Firebase...</p>
+  </div>
+
+  <!-- Firebase Not Configured Screen -->
+  <div id="setup-screen" class="container hidden" style="max-width:680px; margin-top:48px;">
+    <div class="card">
+      <h2>⚙️ Configuração do Firebase necessária</h2>
+      <p class="muted mt-1">
+        Este aplicativo funciona 100% com <strong>Firebase Authentication</strong> e <strong>Cloud Firestore</strong>.
+        Edite o arquivo <code>index.html</code> e preencha <code>firebaseConfig</code> e <code>ADMIN_UID</code> no topo do <code>&lt;script type="module"&gt;</code>.
+      </p>
+      <pre class="code-box mt-2">const firebaseConfig = {
+  apiKey: "SUA_API_KEY",
+  authDomain: "SEU_PROJETO.firebaseapp.com",
+  projectId: "SEU_PROJETO",
+  storageBucket: "SEU_PROJETO.firebasestorage.app",
+  messagingSenderId: "000000000000",
+  appId: "1:000000000000:web:abcdef"
+};
+
+const ADMIN_UID = "SEU_UID_DE_ADMIN";</pre>
+    </div>
+  </div>
+
+  <!-- Pre-login Action Handler Screen (verifyEmail / resetPassword) -->
+  <div id="action-screen" class="auth-wrap hidden">
+    <div class="card" id="action-card"></div>
+  </div>
+
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="auth-wrap hidden">
+    <div style="text-align:center; margin-bottom:20px;">
+      <div class="brand" style="justify-content:center; font-size:1.5rem;">
+        <span class="flag-pill"><span></span><span></span><span></span></span>
+        <span>FalaFrançais</span>
+      </div>
+      <p class="muted small mt-1">Aprenda francês do A1 ao C2 com desafios semanais Elo</p>
+    </div>
+
+    <div class="card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Entrar</button>
+        <button class="auth-tab" data-auth-tab="register">Criar Conta</button>
+        <button class="auth-tab" data-auth-tab="forgot">Esqueci a senha</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login">
+        <div class="field">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" required placeholder="seu@email.com" />
+        </div>
+        <div class="field">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" required placeholder="Sua senha" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" class="btn btn-sm btn-secondary" id="goto-forgot-btn">Esqueceu sua senha?</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="form-register" class="hidden">
+        <div class="field">
+          <label for="reg-name">Nome de usuário (visível no perfil e ranking)</label>
+          <input type="text" id="reg-name" required minlength="2" maxlength="40" placeholder="Ex.: Lucas Silva" />
+        </div>
+        <div class="field">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" required placeholder="seu@email.com" />
+        </div>
+        <div class="field">
+          <label for="reg-password">Senha</label>
+          <input type="password" id="reg-password" required placeholder="Mín. 8 caracteres, 1 maiúscula e 1 símbolo" />
+          <div class="pwd-rules" id="reg-pwd-rules">
+            <div class="pwd-rule" data-rule="len">○ Pelo menos 8 caracteres</div>
+            <div class="pwd-rule" data-rule="upper">○ Pelo menos 1 letra maiúscula (A–Z)</div>
+            <div class="pwd-rule" data-rule="sym">○ Pelo menos 1 símbolo (!@#$%^&*...)</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="reg-photo">Foto de perfil (opcional)</label>
+          <input type="file" id="reg-photo" accept="image/*" />
+          <div id="reg-photo-preview-wrap" class="hidden mt-1 flex">
+            <img id="reg-photo-preview" class="avatar" alt="Prévia" />
+            <span class="small muted">Foto redimensionada (200×200)</span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Criar Conta e Enviar Confirmação</button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="form-forgot" class="hidden">
+        <p class="small muted mb-2">
+          Informe seu e-mail cadastrado. Enviaremos um link seguro para redefinir sua senha antes de entrar novamente.
+        </p>
+        <div class="field">
+          <label for="forgot-email">E-mail cadastrado</label>
+          <input type="email" id="forgot-email" required placeholder="seu@email.com" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Enviar link de recuperação</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Authenticated App -->
+  <div id="app-shell" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div class="brand" id="brand-home">
+          <span class="flag-pill"><span></span><span></span><span></span></span>
+          <span>FalaFrançais</span>
+        </div>
+
+        <nav class="main-nav">
+          <button class="nav-btn active" data-view="learn">📚 Aprender</button>
+          <button class="nav-btn" data-view="challenges">🏆 Desafios Semanais</button>
+          <button class="nav-btn" data-view="ranking">📊 Ranking Elo</button>
+          <button class="nav-btn" data-view="profile">👤 Meu Perfil</button>
+          <button class="nav-btn hidden" id="nav-admin-btn" data-view="admin">🛠️ Admin (FR)</button>
+        </nav>
+
+        <div class="flex">
+          <span class="badge badge-blue" id="hdr-cefr">A1</span>
+          <span class="badge badge-purple" id="hdr-elo">Elo 1000</span>
+          <div class="avatar" id="hdr-avatar" title="Meu Perfil" style="cursor:pointer;">?</div>
+          <span id="hdr-name" style="font-weight:600; font-size:0.9rem;"></span>
+          <button class="btn btn-sm btn-secondary" id="btn-logout">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Email verification banner -->
+      <div id="verify-banner" class="banner banner-warning hidden">
+        <div>
+          <strong>⚠️ Confirme seu e-mail:</strong> enviamos um link de confirmação para o seu endereço cadastrado.
+        </div>
+        <div class="flex">
+          <button class="btn btn-sm btn-secondary" id="btn-resend-verify">Reenviar e-mail</button>
+          <button class="btn btn-sm btn-primary" id="btn-check-verify">Já confirmei</button>
+        </div>
+      </div>
+
+      <!-- Views -->
+      <section id="view-learn"></section>
+      <section id="view-challenges" class="hidden"></section>
+      <section id="view-ranking" class="hidden"></section>
+      <section id="view-profile" class="hidden"></section>
+      <section id="view-admin" class="hidden"></section>
+    </main>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-root" class="modal-backdrop hidden">
+    <div class="modal" id="modal-content"></div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      verifyPasswordResetCode,
+      confirmPasswordReset,
+      applyActionCode,
+      updateProfile,
+      updatePassword,
+      verifyBeforeUpdateEmail,
+      reauthenticateWithCredential,
+      EmailAuthProvider,
+      deleteUser
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONFIGURATION FIREBASE & EMAILJS (REMPLIR AVEC VOS IDENTIFIANTS)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const ADMIN_UID = "COLLEZ_VOTRE_ADMIN_UID_ICI";
+
+    // Optionnel : notifications par e-mail (confirmation de changement de profil / mdp)
+    // Créez un compte gratuit sur emailjs.com si vous souhaitez activer ces envois automatiques.
+    const EMAILJS_CONFIG = {
+      serviceId: "",
+      templateId: "",
+      publicKey: ""
+    };
+
+    // =========================================================================
+    // 2. CONSTANTES CEFR & UTILITAIRES
+    // =========================================================================
+    const CEFR_LEVELS = [
+      { code: "A1", name: "Iniciante", minXp: 0 },
+      { code: "A2", name: "Básico", minXp: 300 },
+      { code: "B1", name: "Intermediário", minXp: 800 },
+      { code: "B2", name: "Intermediário Superior", minXp: 1600 },
+      { code: "C1", name: "Avançado", minXp: 2800 },
+      { code: "C2", name: "Maestria", minXp: 4500 }
+    ];
+
+    function getCefrInfo(xp = 0) {
+      let current = CEFR_LEVELS[0];
+      let next = CEFR_LEVELS[1];
+      for (let i = 0; i < CEFR_LEVELS.length; i++) {
+        if (xp >= CEFR_LEVELS[i].minXp) {
+          current = CEFR_LEVELS[i];
+          next = CEFR_LEVELS[i + 1] || null;
+        }
+      }
+      const pct = next
+        ? Math.min(100, Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100))
+        : 100;
+      return { current, next, pct };
+    }
+
+    function esc(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeAnswer(str = "") {
+      return String(str)
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[.,!?;:'"«»\-]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function validatePasswordPolicy(pwd) {
+      const len = pwd.length >= 8;
+      const upper = /[A-Z]/.test(pwd);
+      const sym = /[^A-Za-z0-9\s]/.test(pwd);
+      return { len, upper, sym, valid: len && upper && sym };
+    }
+
+    function bindPasswordChecklist(inputEl, containerEl) {
+      const update = () => {
+        const res = validatePasswordPolicy(inputEl.value || "");
+        const setRule = (key, ok) => {
+          const el = containerEl.querySelector(`[data-rule="${key}"]`);
+          if (!el) return;
+          el.classList.toggle("ok", ok);
+          el.textContent = (ok ? "✓ " : "○ ") + el.textContent.slice(2);
+        };
+        setRule("len", res.len);
+        setRule("upper", res.upper);
+        setRule("sym", res.sym);
+      };
+      inputEl.addEventListener("input", update);
+      update();
+    }
+
+    function toast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 4200);
+    }
+
+    function speakFrench(text, slow = false) {
+      if (!("speechSynthesis" in window)) {
+        toast("Seu navegador não suporta síntese de voz.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "fr-FR";
+      u.rate = slow ? 0.65 : 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const frVoice = voices.find(v => v.lang.toLowerCase().startsWith("fr"));
+      if (frVoice) u.voice = frVoice;
+      window.speechSynthesis.speak(u);
+    }
+
+    function resizeImageToDataURL(file, size = 200) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderAvatarHTML(userObj, large = false) {
+      const cls = large ? "avatar avatar-lg" : "avatar";
+      if (userObj?.photoURL) {
+        return `<img class="${cls}" src="${esc(userObj.photoURL)}" alt="${esc(userObj.name || "Avatar")}" />`;
+      }
+      const initial = (userObj?.name || "?").trim().charAt(0).toUpperCase() || "?";
+      return `<div class="${cls}">${esc(initial)}</div>`;
+    }
+
+    function firebaseErrorPt(err) {
+      const code = err?.code || "";
+      const map = {
+        "auth/invalid-credential": "E-mail ou senha incorretos.",
+        "auth/wrong-password": "Senha incorreta.",
+        "auth/user-not-found": "Nenhuma conta encontrada com este e-mail.",
+        "auth/email-already-in-use": "Este e-mail já está em uso por outra conta.",
+        "auth/weak-password": "A senha não atende aos critérios de segurança.",
+        "auth/invalid-email": "Endereço de e-mail inválido.",
+        "auth/too-many-requests": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+        "auth/requires-recent-login": "Por segurança, saia e entre novamente antes de realizar esta ação.",
+        "auth/expired-action-code": "Este link expirou. Solicite um novo.",
+        "auth/invalid-action-code": "Link inválido ou já utilizado.",
+        "permission-denied": "Permissão negada pelo Firestore. Verifique as regras de segurança."
+      };
+      return map[code] || (err?.message || "Erro inesperado.");
+    }
+
+    async function sendNotificationEmail(toEmail, subject, message) {
+      if (!EMAILJS_CONFIG.serviceId || !EMAILJS_CONFIG.templateId || !EMAILJS_CONFIG.publicKey || !toEmail) {
+        return false;
+      }
+      try {
+        await fetch("https://api.emailjs.com/api/v1/email/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: EMAILJS_CONFIG.serviceId,
+            template_id: EMAILJS_CONFIG.templateId,
+            user_id: EMAILJS_CONFIG.publicKey,
+            template_params: {
+              to_email: toEmail,
+              subject,
+              message
+            }
+          })
+        });
+        return true;
+      } catch (e) {
+        console.warn("EmailJS notification skipped:", e);
+        return false;
+      }
+    }
+
+    function openModal(html) {
+      const root = document.getElementById("modal-root");
+      const content = document.getElementById("modal-content");
+      content.innerHTML = html;
+      root.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-root").classList.add("hidden");
+      document.getElementById("modal-content").innerHTML = "";
+    }
+
+    document.getElementById("modal-root").addEventListener("click", (e) => {
+      if (e.target.id === "modal-root") closeModal();
+    });
+
+    // =========================================================================
+    // 3. STATE & FIREBASE INIT
+    // =========================================================================
+    const isFirebaseConfigured = Boolean(
+      firebaseConfig.apiKey &&
+      firebaseConfig.projectId &&
+      !firebaseConfig.apiKey.includes("SUA_")
+    );
+
+    if (!isFirebaseConfigured) {
+      document.getElementById("loading-screen").classList.add("hidden");
+      document.getElementById("setup-screen").classList.remove("hidden");
+      throw new Error("Firebase configuration missing.");
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const state = {
+      authUser: null,
+      userDoc: null,
+      isAdmin: false,
+      currentView: "learn",
+      profileSubtab: "tree",
+      adminSubtab: "lessons",
+      lessons: [],
+      challenges: [],
+      ranking: [],
+      adminUsers: [],
+      learnFilterCefr: "ALL",
+      activeLessonQuiz: null,
+      activeChallengeQuiz: null,
+      regPhotoDataURL: ""
+    };
+
+    // =========================================================================
+    // 4. PRE-LOGIN URL ACTION HANDLER (?mode=resetPassword / verifyEmail)
+    // =========================================================================
+    async function handleUrlActionIfPresent() {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get("mode");
+      const oobCode = params.get("oobCode");
+      if (!mode || !oobCode) return false;
+
+      document.getElementById("loading-screen").classList.add("hidden");
+      document.getElementById("action-screen").classList.remove("hidden");
+      const card = document.getElementById("action-card");
+
+      if (mode === "verifyEmail") {
+        card.innerHTML = `<h3>Verificando seu e-mail...</h3><p class="muted mt-1">Aguarde um instante.</p>`;
+        try {
+          await applyActionCode(auth, oobCode);
+          card.innerHTML = `
+            <h3>✅ E-mail confirmado com sucesso!</h3>
+            <p class="muted mt-1">Sua conta está verificada. Você já pode entrar no FalaFrançais.</p>
+            <button class="btn btn-primary mt-2" id="action-go-login" style="width:100%;">Ir para o Login</button>
+          `;
+        } catch (err) {
+          card.innerHTML = `
+            <h3>❌ Não foi possível verificar o e-mail</h3>
+            <p class="muted mt-1">${esc(firebaseErrorPt(err))}</p>
+            <button class="btn btn-secondary mt-2" id="action-go-login" style="width:100%;">Voltar ao início</button>
+          `;
+        }
+        document.getElementById("action-go-login").onclick = () => {
+          window.history.replaceState({}, "", window.location.pathname);
+          window.location.reload();
+        };
+        return true;
+      }
+
+      if (mode === "resetPassword") {
+        card.innerHTML = `<h3>Validando link de recuperação...</h3>`;
+        try {
+          const email = await verifyPasswordResetCode(auth, oobCode);
+          card.innerHTML = `
+            <h3>🔑 Criar nova senha</h3>
+            <p class="small muted mt-1">Conta: <strong>${esc(email)}</strong></p>
+            <form id="form-confirm-reset" class="mt-2">
+              <div class="field">
+                <label for="reset-new-pwd">Nova senha</label>
+                <input type="password" id="reset-new-pwd" required placeholder="Mín. 8 caracteres, 1 maiúscula e 1 símbolo" />
+                <div class="pwd-rules" id="reset-pwd-rules">
+                  <div class="pwd-rule" data-rule="len">○ Pelo menos 8 caracteres</div>
+                  <div class="pwd-rule" data-rule="upper">○ Pelo menos 1 letra maiúscula (A–Z)</div>
+                  <div class="pwd-rule" data-rule="sym">○ Pelo menos 1 símbolo (!@#$%^&*...)</div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="reset-confirm-pwd">Confirmar nova senha</label>
+                <input type="password" id="reset-confirm-pwd" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Salvar nova senha</button>
+            </form>
+          `;
+          bindPasswordChecklist(
+            document.getElementById("reset-new-pwd"),
+            document.getElementById("reset-pwd-rules")
+          );
+          document.getElementById("form-confirm-reset").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const np = document.getElementById("reset-new-pwd").value;
+            const cp = document.getElementById("reset-confirm-pwd").value;
+            if (!validatePasswordPolicy(np).valid) {
+              toast("A senha precisa ter 8+ caracteres, 1 maiúscula e 1 símbolo.", "error");
+              return;
+            }
+            if (np !== cp) {
+              toast("As senhas não coincidem.", "error");
+              return;
+            }
+            try {
+              await confirmPasswordReset(auth, oobCode, np);
+              await sendNotificationEmail(
+                email,
+                "FalaFrançais — Senha alterada com sucesso",
+                "Sua senha no FalaFrançais foi redefinida com sucesso antes do login. Se não foi você, recupere o acesso imediatamente."
+              );
+              card.innerHTML = `
+                <h3>✅ Senha alterada com sucesso!</h3>
+                <p class="muted mt-1">Sua senha foi atualizada${EMAILJS_CONFIG.serviceId ? " e um e-mail de confirmação foi enviado" : ""}. Agora você já pode entrar.</p>
+                <button class="btn btn-primary mt-2" id="action-go-login" style="width:100%;">Ir para o Login</button>
+              `;
+              document.getElementById("action-go-login").onclick = () => {
+                window.history.replaceState({}, "", window.location.pathname);
+                window.location.reload();
+              };
+            } catch (err) {
+              toast(firebaseErrorPt(err), "error");
+            }
+          });
+        } catch (err) {
+          card.innerHTML = `
+            <h3>❌ Link inválido ou expirado</h3>
+            <p class="muted mt-1">${esc(firebaseErrorPt(err))}</p>
+            <button class="btn btn-secondary mt-2" id="action-go-login" style="width:100%;">Voltar ao Login</button>
+          `;
+          document.getElementById("action-go-login").onclick = () => {
+            window.history.replaceState({}, "", window.location.pathname);
+            window.location.reload();
+          };
+        }
+        return true;
+      }
+
+      return false;
+    }
+
+    // =========================================================================
+    // 5. AUTH UI EVENTS
+    // =========================================================================
+    function switchAuthTab(tabName) {
+      document.querySelectorAll(".auth-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.authTab === tabName);
+      });
+      document.getElementById("form-login").classList.toggle("hidden", tabName !== "login");
+      document.getElementById("form-register").classList.toggle("hidden", tabName !== "register");
+      document.getElementById("form-forgot").classList.toggle("hidden", tabName !== "forgot");
+    }
+
+    document.querySelectorAll(".auth-tab").forEach(b => {
+      b.addEventListener("click", () => switchAuthTab(b.dataset.authTab));
+    });
+    document.getElementById("goto-forgot-btn").addEventListener("click", () => switchAuthTab("forgot"));
+
+    bindPasswordChecklist(
+      document.getElementById("reg-password"),
+      document.getElementById("reg-pwd-rules")
+    );
+
+    document.getElementById("reg-photo").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) {
+        state.regPhotoDataURL = "";
+        document.getElementById("reg-photo-preview-wrap").classList.add("hidden");
+        return;
+      }
+      try {
+        state.regPhotoDataURL = await resizeImageToDataURL(file, 200);
+        document.getElementById("reg-photo-preview").src = state.regPhotoDataURL;
+        document.getElementById("reg-photo-preview-wrap").classList.remove("hidden");
+      } catch {
+        toast("Não foi possível processar a imagem.", "error");
+      }
+    });
+
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const pwd = document.getElementById("login-password").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pwd);
+      } catch (err) {
+        toast(firebaseErrorPt(err), "error");
+      }
+    });
+
+    document.getElementById("form-register").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const pwd = document.getElementById("reg-password").value;
+
+      if (name.length < 2) {
+        toast("Informe um nome de usuário válido.", "error");
+        return;
+      }
+      if (!validatePasswordPolicy(pwd).valid) {
+        toast("A senha deve ter pelo menos 8 caracteres, 1 maiúscula e 1 símbolo.", "error");
+        return;
+      }
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pwd);
+        const uid = cred.user.uid;
+        await updateProfile(cred.user, { displayName: name });
+
+        const nowIso = new Date().toISOString();
+        const privateData = {
+          uid,
+          name,
+          email,
+          photoURL: state.regPhotoDataURL || "",
+          xp: 0,
+          elo: 1000,
+          completedLessons: {},
+          completedChallenges: {},
+          eloHistory: [],
+          securityLog: [{ action: "Conta criada", at: nowIso }],
+          createdAt: nowIso,
+          updatedAt: nowIso
+        };
+        const publicData = {
+          uid,
+          name,
+          photoURL: state.regPhotoDataURL || "",
+          xp: 0,
+          cefrLevel: "A1",
+          elo: 1000,
+          completedLessonsCount: 0,
+          challengesCompletedCount: 0,
+          updatedAt: nowIso
+        };
+
+        await Promise.all([
+          setDoc(doc(db, "users", uid), privateData),
+          setDoc(doc(db, "public_profiles", uid), publicData)
+        ]);
+
+        try {
+          await sendEmailVerification(cred.user, {
+            url: window.location.origin + window.location.pathname
+          });
+        } catch (vErr) {
+          console.warn("Verification email error:", vErr);
+        }
+
+        state.regPhotoDataURL = "";
+        toast("Conta criada! Verifique seu e-mail para confirmar o cadastro.", "success");
+      } catch (err) {
+        toast(firebaseErrorPt(err), "error");
+      }
+    });
+
+    document.getElementById("form-forgot").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("forgot-email").value.trim();
+      try {
+        await sendPasswordResetEmail(auth, email, {
+          url: window.location.origin + window.location.pathname
+        });
+        toast("E-mail de recuperação enviado! Confira sua caixa de entrada e spam.", "success");
+        switchAuthTab("login");
+      } catch (err) {
+        toast(firebaseErrorPt(err), "error");
+      }
+    });
+
+    // =========================================================================
+    // 6. FIRESTORE SYNC HELPERS
+    // =========================================================================
+    async function syncPublicProfile(uid, userData) {
+      const cefr = getCefrInfo(userData.xp || 0).current.code;
+      const passedLessons = Object.values(userData.completedLessons || {}).filter(l => l.passed).length;
+      const doneChallenges = Object.values(userData.completedChallenges || {}).filter(c => c.officialDone).length;
+      await setDoc(doc(db, "public_profiles", uid), {
+        uid,
+        name: userData.name || "Estudante",
+        photoURL: userData.photoURL || "",
+        xp: userData.xp || 0,
+        cefrLevel: cefr,
+        elo: userData.elo ?? 1000,
+        completedLessonsCount: passedLessons,
+        challengesCompletedCount: doneChallenges,
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+    }
+
+    async function ensureUserDoc(authUser) {
+      const ref = doc(db, "users", authUser.uid);
+      const snap = await getDoc(ref);
+      const nowIso = new Date().toISOString();
+
+      if (snap.exists()) {
+        const data = snap.data();
+        // Keep email synced if verified email changed in Firebase Auth
+        if (authUser.email && data.email !== authUser.email) {
+          data.email = authUser.email;
+          data.updatedAt = nowIso;
+          await updateDoc(ref, { email: authUser.email, updatedAt: nowIso });
+        }
+        return data;
+      }
+
+      const fresh = {
+        uid: authUser.uid,
+        name: authUser.displayName || "Estudante",
+        email: authUser.email || "",
+        photoURL: "",
+        xp: 0,
+        elo: 1000,
+        completedLessons: {},
+        completedChallenges: {},
+        eloHistory: [],
+        securityLog: [{ action: "Perfil inicializado", at: nowIso }],
+        createdAt: nowIso,
+        updatedAt: nowIso
+      };
+      await setDoc(ref, fresh);
+      await syncPublicProfile(authUser.uid, fresh);
+      return fresh;
+    }
+
+    async function loadLessons() {
+      const snap = await getDocs(collection(db, "lessons"));
+      const orderMap = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+      state.lessons = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => {
+          const la = orderMap[a.cefrLevel] || 99;
+          const lb = orderMap[b.cefrLevel] || 99;
+          if (la !== lb) return la - lb;
+          return (a.order || 0) - (b.order || 0);
+        });
+    }
+
+    async function loadChallenges() {
+      const snap = await getDocs(collection(db, "weekly_challenges"));
+      state.challenges = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    }
+
+    async function loadRanking() {
+      const snap = await getDocs(collection(db, "public_profiles"));
+      state.ranking = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.elo ?? 1000) - (a.elo ?? 1000) || (b.xp || 0) - (a.xp || 0));
+    }
+
+    async function loadAdminUsers() {
+      if (!state.isAdmin) return;
+      const snap = await getDocs(collection(db, "users"));
+      state.adminUsers = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    }
+
+    async function appendSecurityLog(uid, actionText) {
+      const entry = { action: actionText, at: new Date().toISOString() };
+      const logs = Array.isArray(state.userDoc.securityLog) ? [...state.userDoc.securityLog] : [];
+      logs.unshift(entry);
+      state.userDoc.securityLog = logs.slice(0, 30);
+      await updateDoc(doc(db, "users", uid), {
+        securityLog: state.userDoc.securityLog,
+        updatedAt: entry.at
+      });
+    }
+
+    // =========================================================================
+    // 7. HEADER & NAVIGATION
+    // =========================================================================
+    function updateHeader() {
+      if (!state.userDoc) return;
+      const cefr = getCefrInfo(state.userDoc.xp || 0).current.code;
+      document.getElementById("hdr-cefr").textContent = cefr;
+      document.getElementById("hdr-elo").textContent = `Elo ${state.userDoc.elo ?? 1000}`;
+      document.getElementById("hdr-name").textContent = state.userDoc.name || "Estudante";
+      const avWrap = document.getElementById("hdr-avatar");
+      if (state.userDoc.photoURL) {
+        avWrap.innerHTML = `<img src="${esc(state.userDoc.photoURL)}" style="width:100%;height:100%;object-fit:cover;" alt="Avatar" />`;
+      } else {
+        avWrap.textContent = (state.userDoc.name || "?").charAt(0).toUpperCase();
+      }
+      document.getElementById("nav-admin-btn").classList.toggle("hidden", !state.isAdmin);
+
+      // Verification banner
+      const banner = document.getElementById("verify-banner");
+      banner.classList.toggle("hidden", Boolean(state.authUser?.emailVerified));
+    }
+
+    async function navigate(view) {
+      if (view === "admin" && !state.isAdmin) view = "learn";
+      state.currentView = view;
+      state.activeLessonQuiz = null;
+      state.activeChallengeQuiz = null;
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === view);
+      });
+      ["learn", "challenges", "ranking", "profile", "admin"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
+      });
+
+      if (view === "learn") {
+        await loadLessons();
+        renderLearnView();
+      } else if (view === "challenges") {
+        await loadChallenges();
+        renderChallengesView();
+      } else if (view === "ranking") {
+        await loadRanking();
+        renderRankingView();
+      } else if (view === "profile") {
+        await loadLessons();
+        renderProfileView();
+      } else if (view === "admin") {
+        await Promise.all([loadLessons(), loadChallenges(), loadAdminUsers()]);
+        renderAdminView();
+      }
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => navigate(btn.dataset.view));
+    });
+    document.getElementById("brand-home").addEventListener("click", () => navigate("learn"));
+    document.getElementById("hdr-avatar").addEventListener("click", () => navigate("profile"));
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    document.getElementById("btn-resend-verify").addEventListener("click", async () => {
+      try {
+        await sendEmailVerification(auth.currentUser, {
+          url: window.location.origin + window.location.pathname
+        });
+        toast("E-mail de confirmação reenviado!", "success");
+      } catch (err) {
+        toast(firebaseErrorPt(err), "error");
+      }
+    });
+
+    document.getElementById("btn-check-verify").addEventListener("click", async () => {
+      try {
+        await auth.currentUser.reload();
+        state.authUser = auth.currentUser;
+        updateHeader();
+        if (auth.currentUser.emailVerified) {
+          toast("E-mail confirmado com sucesso!", "success");
+        } else {
+          toast("Ainda não confirmado. Verifique sua caixa de entrada.", "info");
+        }
+      } catch (err) {
+        toast(firebaseErrorPt(err), "error");
+      }
+    });
+
+    // =========================================================================
+    // 8. VIEW: APRENDER (LEÇONS CEFR + QUIZ)
+    // =========================================================================
+    function isLessonUnlocked(lesson) {
+      const prereqs = Array.isArray(lesson.prerequisites) ? lesson.prerequisites : [];
+      if (prereqs.length === 0) return true;
+      const done = state.userDoc?.completedLessons || {};
+      return prereqs.every(pid => done[pid]?.passed);
+    }
+
+    function renderLearnView() {
+      const root = document.getElementById("view-learn");
+      if (state.activeLessonQuiz) {
+        renderLessonQuiz(root);
+        return;
+      }
+
+      const cefr = getCefrInfo(state.userDoc.xp || 0);
+      const passedCount = Object.values(state.userDoc.completedLessons || {}).filter(x => x.passed).length;
+
+      const filtered = state.learnFilterCefr === "ALL"
+        ? state.lessons
+        : state.lessons.filter(l => l.cefrLevel === state.learnFilterCefr);
+
+      const filterBtns = ["ALL", ...CEFR_LEVELS.map(c => c.code)].map(code => `
+        <button class="btn btn-sm ${state.learnFilterCefr === code ? "btn-primary" : "btn-secondary"}" data-cefr-filter="${code}">
+          ${code === "ALL" ? "Todos" : code}
+        </button>
+      `).join("");
+
+      let listHtml = "";
+      if (state.lessons.length === 0) {
+        listHtml = `
+          <div class="card" style="text-align:center; padding:36px;">
+            <h3>Nenhuma lição publicada ainda</h3>
+            <p class="muted mt-1">As lições são carregadas diretamente do banco de dados Cloud Firestore.</p>
+            ${state.isAdmin ? `<button class="btn btn-primary mt-2" id="go-admin-seed">Ir para Admin publicar lições</button>` : ""}
+          </div>
+        `;
+      } else if (filtered.length === 0) {
+        listHtml = `<div class="card"><p class="muted">Nenhuma lição disponível no nível <strong>${esc(state.learnFilterCefr)}</strong> por enquanto.</p></div>`;
+      } else {
+        listHtml = `<div class="grid-3">` + filtered.map(lesson => {
+          const unlocked = isLessonUnlocked(lesson);
+          const prog = state.userDoc.completedLessons?.[lesson.id];
+          const passed = Boolean(prog?.passed);
+          const qCount = (lesson.questions || []).length;
+          const prereqTitles = (lesson.prerequisites || [])
+            .map(pid => state.lessons.find(l => l.id === pid)?.title || pid);
+
+          return `
+            <div class="lesson-card ${!unlocked ? "locked" : ""} ${passed ? "passed" : ""}">
+              <div>
+                <div class="flex-between mb-1">
+                  <span class="badge badge-blue">${esc(lesson.cefrLevel || "A1")}</span>
+                  <span class="badge badge-amber">+${lesson.xpReward || 50} XP</span>
+                </div>
+                <h3 style="font-size:1.05rem;">${esc(lesson.title)}</h3>
+                <p class="small muted mt-1">${esc(lesson.description || "")}</p>
+                <div class="small muted mt-1">${qCount} questão(ões) ${prog ? `• Melhor: <strong>${prog.bestScore}%</strong>` : ""}</div>
+                ${!unlocked && prereqTitles.length ? `<div class="small mt-1" style="color:var(--warning);">🔒 Requer ≥70% em: ${esc(prereqTitles.join(", "))}</div>` : ""}
+              </div>
+              <div class="flex-between">
+                ${passed ? `<span class="badge badge-green">✓ Concluída</span>` : unlocked ? `<span class="badge badge-gray">Disponível</span>` : `<span class="badge badge-gray">Bloqueada</span>`}
+                <button class="btn btn-sm ${passed ? "btn-secondary" : "btn-primary"}" data-start-lesson="${esc(lesson.id)}" ${!unlocked || qCount === 0 ? "disabled" : ""}>
+                  ${passed ? "Praticar" : "Começar"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      root.innerHTML = `
+        <div class="card mb-2">
+          <div class="flex-between">
+            <div>
+              <h2>Seu Progresso CEFR — Nível ${esc(cefr.current.code)} (${esc(cefr.current.name)})</h2>
+              <p class="small muted mt-1">
+                <strong>${state.userDoc.xp || 0} XP</strong> • ${passedCount}/${state.lessons.length} lições concluídas
+                ${cefr.next ? `• Faltam ${cefr.next.minXp - (state.userDoc.xp || 0)} XP para ${cefr.next.code}` : "• Nível máximo alcançado!"}
+              </p>
+            </div>
+            <span class="badge badge-blue" style="font-size:1rem; padding:6px 14px;">${esc(cefr.current.code)}</span>
+          </div>
+          <div class="progress-track mt-2"><div class="progress-fill" style="width:${cefr.pct}%"></div></div>
+        </div>
+
+        <div class="flex-between mb-2">
+          <h3>Lições por Nível</h3>
+          <div class="flex" style="flex-wrap:wrap;">${filterBtns}</div>
+        </div>
+
+        ${listHtml}
+      `;
+
+      root.querySelectorAll("[data-cefr-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.learnFilterCefr = btn.dataset.cefrFilter;
+          renderLearnView();
+        });
+      });
+
+      root.querySelectorAll("[data-start-lesson]").forEach(btn => {
+        btn.addEventListener("click", () => startLesson(btn.dataset.startLesson));
+      });
+
+      const seedBtn = root.querySelector("#go-admin-seed");
+      if (seedBtn) seedBtn.addEventListener("click", () => navigate("admin"));
+    }
+
+    function startLesson(lessonId) {
+      const lesson = state.lessons.find(l => l.id === lessonId);
+      if (!lesson || !(lesson.questions || []).length) return;
+      state.activeLessonQuiz = {
+        lesson,
+        index: 0,
+        correctCount: 0,
+        answered: false,
+        lastCorrect: false,
+        finished: false,
+        xpEarned: 0
+      };
+      renderLearnView();
+    }
+
+    function renderLessonQuiz(root) {
+      const qz = state.activeLessonQuiz;
+      const { lesson } = qz;
+      const questions = lesson.questions || [];
+
+      if (qz.finished) {
+        const pct = Math.round((qz.correctCount / questions.length) * 100);
+        const passed = pct >= 70;
+        root.innerHTML = `
+          <div class="card" style="max-width:620px; margin:0 auto; text-align:center;">
+            <div style="font-size:2.6rem;">${passed ? "🎉" : "💪"}</div>
+            <h2 class="mt-1">${passed ? "Lição concluída!" : "Continue praticando!"}</h2>
+            <p class="muted mt-1">${esc(lesson.title)} (${esc(lesson.cefrLevel)})</p>
+            <div class="flex mt-2" style="justify-content:center; gap:14px;">
+              <span class="badge ${passed ? "badge-green" : "badge-amber"}" style="font-size:1rem; padding:6px 14px;">Nota: ${pct}% (${qz.correctCount}/${questions.length})</span>
+              <span class="badge badge-blue" style="font-size:1rem; padding:6px 14px;">+${qz.xpEarned} XP</span>
+            </div>
+            <p class="small muted mt-2">${passed ? "Você desbloqueou as próximas lições conectadas na árvore de competências." : "Alcance pelo menos 70% para validar esta lição."}</p>
+            <div class="flex mt-3" style="justify-content:center;">
+              <button class="btn btn-secondary" id="quiz-retry">Tentar novamente</button>
+              <button class="btn btn-primary" id="quiz-back">Voltar às lições</button>
+            </div>
+          </div>
+        `;
+        root.querySelector("#quiz-retry").onclick = () => startLesson(lesson.id);
+        root.querySelector("#quiz-back").onclick = () => {
+          state.activeLessonQuiz = null;
+          renderLearnView();
+        };
+        return;
+      }
+
+      const q = questions[qz.index];
+      const progressPct = Math.round(((qz.index) / questions.length) * 100);
+
+      root.innerHTML = `
+        <div class="card" style="max-width:700px; margin:0 auto;">
+          <div class="flex-between mb-1">
+            <button class="btn btn-sm btn-secondary" id="quiz-exit">← Sair</button>
+            <span class="small muted">Questão ${qz.index + 1} de ${questions.length}</span>
+            <span class="badge badge-blue">${esc(lesson.cefrLevel)}</span>
+          </div>
+          <div class="progress-track mb-2"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+
+          <h3 class="mb-1">${esc(q.prompt)}</h3>
+          ${q.audioText ? `
+            <div class="flex mb-2">
+              <button class="btn btn-sm btn-secondary" id="tts-normal">🔊 Ouvir em francês</button>
+              <button class="btn btn-sm btn-secondary" id="tts-slow">🐢 Lento</button>
+            </div>
+          ` : ""}
+
+          <div id="quiz-input-area" class="mt-2">
+            ${q.type === "text" ? `
+              <div class="field">
+                <input type="text" id="quiz-text-answer" placeholder="Digite sua resposta em francês ou português..." ${qz.answered ? "disabled" : ""} />
+              </div>
+              ${!qz.answered ? `<button class="btn btn-primary" id="quiz-submit-text">Verificar resposta</button>` : ""}
+            ` : (q.options || []).map((opt, idx) => `
+              <button class="option-btn" data-opt-idx="${idx}" ${qz.answered ? "disabled" : ""}>${esc(opt)}</button>
+            `).join("")}
+          </div>
+
+          <div id="quiz-feedback" class="mt-2"></div>
+        </div>
+      `;
+
+      root.querySelector("#quiz-exit").onclick = () => {
+        state.activeLessonQuiz = null;
+        renderLearnView();
+      };
+      if (q.audioText) {
+        root.querySelector("#tts-normal").onclick = () => speakFrench(q.audioText, false);
+        root.querySelector("#tts-slow").onclick = () => speakFrench(q.audioText, true);
+      }
+
+      const handleAnswer = (isCorrect, correctLabel) => {
+        if (qz.answered) return;
+        qz.answered = true;
+        qz.lastCorrect = isCorrect;
+        if (isCorrect) qz.correctCount++;
+
+        const fb = root.querySelector("#quiz-feedback");
+        fb.innerHTML = `
+          <div class="banner ${isCorrect ? "banner-info" : "banner-danger"}" style="margin-bottom:0;">
+            <div>
+              <strong>${isCorrect ? "✅ Muito bem!" : "❌ Resposta incorreta."}</strong>
+              ${!isCorrect ? `<div class="small mt-1">Resposta esperada: <strong>${esc(correctLabel)}</strong></div>` : ""}
+              ${q.explanation ? `<div class="small mt-1">${esc(q.explanation)}</div>` : ""}
+            </div>
+            <button class="btn btn-primary btn-sm" id="quiz-next-btn">
+              ${qz.index + 1 < questions.length ? "Próxima →" : "Finalizar"}
+            </button>
+          </div>
+        `;
+        root.querySelector("#quiz-next-btn").onclick = async () => {
+          if (qz.index + 1 < questions.length) {
+            qz.index++;
+            qz.answered = false;
+            renderLessonQuiz(root);
+          } else {
+            await finishLessonQuiz();
+            renderLessonQuiz(root);
+          }
+        };
+      };
+
+      if (q.type === "text") {
+        const input = root.querySelector("#quiz-text-answer");
+        const submit = () => {
+          const val = normalizeAnswer(input.value);
+          const accepted = (q.acceptedAnswers || [q.correctAnswer || ""]).filter(Boolean);
+          const ok = accepted.some(a => normalizeAnswer(a) === val);
+          input.disabled = true;
+          root.querySelector("#quiz-submit-text")?.remove();
+          handleAnswer(ok, accepted[0] || "");
+        };
+        root.querySelector("#quiz-submit-text")?.addEventListener("click", submit);
+        input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+        input.focus();
+      } else {
+        root.querySelectorAll("[data-opt-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.optIdx);
+            const correctIdx = Number(q.correctIndex || 0);
+            const ok = idx === correctIdx;
+            root.querySelectorAll("[data-opt-idx]").forEach(b => {
+              b.disabled = true;
+              const bIdx = Number(b.dataset.optIdx);
+              if (bIdx === correctIdx) b.classList.add("correct");
+              else if (bIdx === idx && !ok) b.classList.add("wrong");
+            });
+            handleAnswer(ok, (q.options || [])[correctIdx] || "");
+          });
+        });
+      }
+    }
+
+    async function finishLessonQuiz() {
+      const qz = state.activeLessonQuiz;
+      const { lesson } = qz;
+      const total = (lesson.questions || []).length || 1;
+      const pct = Math.round((qz.correctCount / total) * 100);
+      const passed = pct >= 70;
+
+      const prev = state.userDoc.completedLessons?.[lesson.id];
+      const baseReward = Number(lesson.xpReward || 50);
+      const xpEarned = passed ? (prev?.passed ? Math.round(baseReward * 0.25) : baseReward) : 10;
+
+      const updatedLessons = {
+        ...(state.userDoc.completedLessons || {}),
+        [lesson.id]: {
+          bestScore: Math.max(prev?.bestScore || 0, pct),
+          passed: Boolean(prev?.passed || passed),
+          attempts: (prev?.attempts || 0) + 1,
+          completedAt: new Date().toISOString()
+        }
+      };
+
+      const newXp = (state.userDoc.xp || 0) + xpEarned;
+      state.userDoc.xp = newXp;
+      state.userDoc.completedLessons = updatedLessons;
+      state.userDoc.updatedAt = new Date().toISOString();
+      qz.xpEarned = xpEarned;
+      qz.finished = true;
+
+      try {
+        await updateDoc(doc(db, "users", state.authUser.uid), {
+          xp: newXp,
+          completedLessons: updatedLessons,
+          updatedAt: state.userDoc.updatedAt
+        });
+        await syncPublicProfile(state.authUser.uid, state.userDoc);
+        updateHeader();
+      } catch (err) {
+        toast("Erro ao salvar progresso: " + firebaseErrorPt(err), "error");
+      }
+    }
+
+    // =========================================================================
+    // 9. VIEW: DESAFIOS SEMANAIS (ÉTUDE DE TEXTE + ELO)
+    // =========================================================================
+    function renderChallengesView() {
+      const root = document.getElementById("view-challenges");
+      if (state.activeChallengeQuiz) {
+        renderChallengePlayer(root);
+        return;
+      }
+
+      const activeList = state.challenges.filter(c => c.active !== false);
+
+      root.innerHTML = `
+        <div class="card mb-2">
+          <div class="flex-between">
+            <div>
+              <h2>🏆 Desafios Semanais — Sistema Elo</h2>
+              <p class="small muted mt-1">
+                Estude textos autênticos em francês e responda às perguntas de compreensão.
+                A <strong>primeira tentativa oficial</strong> ajusta seu <strong>Elo</strong> conforme a dificuldade do desafio.
+              </p>
+            </div>
+            <span class="badge badge-purple" style="font-size:1.05rem; padding:8px 16px;">Seu Elo: ${state.userDoc.elo ?? 1000}</span>
+          </div>
+        </div>
+
+        ${activeList.length === 0 ? `
+          <div class="card" style="text-align:center; padding:36px;">
+            <h3>Nenhum desafio semanal ativo no momento</h3>
+            <p class="muted mt-1">Os desafios semanais são carregados do Cloud Firestore.</p>
+            ${state.isAdmin ? `<button class="btn btn-primary mt-2" id="go-admin-challenges">Publicar desafios no Admin</button>` : ""}
+          </div>
+        ` : `
+          <div class="grid-2">
+            ${activeList.map(ch => {
+              const rec = state.userDoc.completedChallenges?.[ch.id];
+              const done = Boolean(rec?.officialDone);
+              return `
+                <div class="lesson-card ${done ? "passed" : ""}">
+                  <div>
+                    <div class="flex-between mb-1">
+                      <span class="badge badge-purple">${esc(ch.weekLabel || "Desafio Semanal")}</span>
+                      <div class="flex">
+                        <span class="badge badge-blue">${esc(ch.cefrLevel || "A2")}</span>
+                        <span class="badge badge-amber">Dificuldade Elo ${ch.baseElo || 1050}</span>
+                      </div>
+                    </div>
+                    <h3>${esc(ch.title)}</h3>
+                    <p class="small muted mt-1">${(ch.questions || []).length} questões de compreensão • Fator K=${ch.kFactor || 32}</p>
+                    ${done ? `
+                      <div class="small mt-1">
+                        Resultado oficial: <strong>${rec.score}%</strong> •
+                        Variação Elo: <strong style="color:${rec.eloDelta >= 0 ? "var(--success)" : "var(--danger)"};">${rec.eloDelta >= 0 ? "+" : ""}${rec.eloDelta}</strong>
+                      </div>
+                    ` : ""}
+                  </div>
+                  <div class="flex-between">
+                    ${done ? `<span class="badge badge-green">✓ Oficial concluído</span>` : `<span class="badge badge-blue">Valendo Elo</span>`}
+                    <button class="btn btn-sm ${done ? "btn-secondary" : "btn-primary"}" data-start-challenge="${esc(ch.id)}" ${!(ch.questions || []).length ? "disabled" : ""}>
+                      ${done ? "Praticar (sem Elo)" : "Iniciar Desafio"}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `}
+      `;
+
+      root.querySelectorAll("[data-start-challenge]").forEach(btn => {
+        btn.addEventListener("click", () => startChallenge(btn.dataset.startChallenge));
+      });
+      const goBtn = root.querySelector("#go-admin-challenges");
+      if (goBtn) goBtn.onclick = () => {
+        state.adminSubtab = "challenges";
+        navigate("admin");
+      };
+    }
+
+    function startChallenge(challengeId) {
+      const ch = state.challenges.find(c => c.id === challengeId);
+      if (!ch) return;
+      state.activeChallengeQuiz = {
+        challenge: ch,
+        answers: {},
+        submitted: false,
+        result: null,
+        showGlossary: false
+      };
+      renderChallengesView();
+    }
+
+    function renderChallengePlayer(root) {
+      const st = state.activeChallengeQuiz;
+      const ch = st.challenge;
+      const isPractice = Boolean(state.userDoc.completedChallenges?.[ch.id]?.officialDone);
+
+      if (st.submitted && st.result) {
+        const r = st.result;
+        root.innerHTML = `
+          <div class="card" style="max-width:700px; margin:0 auto; text-align:center;">
+            <div style="font-size:2.6rem;">${r.score >= 70 ? "🏆" : "📖"}</div>
+            <h2 class="mt-1">${esc(ch.title)}</h2>
+            <p class="muted mt-1">${r.isPractice ? "Modo treino (Elo inalterado)" : "Tentativa oficial registrada!"}</p>
+            <div class="flex mt-2" style="justify-content:center; gap:12px; flex-wrap:wrap;">
+              <span class="badge badge-blue" style="font-size:1rem; padding:6px 14px;">Compreensão: ${r.score}% (${r.correct}/${r.total})</span>
+              ${!r.isPractice ? `
+                <span class="badge ${r.eloDelta >= 0 ? "badge-green" : "badge-red"}" style="font-size:1rem; padding:6px 14px;">
+                  Elo: ${r.eloBefore} → ${r.eloAfter} (${r.eloDelta >= 0 ? "+" : ""}${r.eloDelta})
+                </span>
+              ` : ""}
+            </div>
+
+            <div style="text-align:left;" class="mt-3">
+              <h4>Correção detalhada</h4>
+              ${r.details.map((d, i) => `
+                <div class="card mt-1" style="padding:12px; border-color:${d.ok ? "#86efac" : "#fca5a5"};">
+                  <div class="small"><strong>Q${i + 1}:</strong> ${esc(d.prompt)}</div>
+                  <div class="small mt-1" style="color:${d.ok ? "var(--success)" : "var(--danger)"};">
+                    ${d.ok ? "✅ Correto" : `❌ Sua resposta: ${esc(d.userAnswer || "(em branco)")} • Esperado: ${esc(d.expected)}`}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <button class="btn btn-primary mt-3" id="ch-back-btn">Voltar aos Desafios</button>
+          </div>
+        `;
+        root.querySelector("#ch-back-btn").onclick = () => {
+          state.activeChallengeQuiz = null;
+          renderChallengesView();
+        };
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="flex-between mb-2">
+            <button class="btn btn-sm btn-secondary" id="ch-exit">← Voltar</button>
+            <div class="flex">
+              <span class="badge badge-purple">${esc(ch.weekLabel || "Semanal")}</span>
+              <span class="badge badge-blue">${esc(ch.cefrLevel || "A2")}</span>
+              <span class="badge badge-amber">${isPractice ? "Modo Treino" : `Valendo Elo (Base ${ch.baseElo || 1050})`}</span>
+            </div>
+          </div>
+
+          <h2>${esc(ch.title)}</h2>
+          <div class="flex mt-2">
+            <button class="btn btn-sm btn-secondary" id="ch-tts-normal">🔊 Ouvir texto</button>
+            <button class="btn btn-sm btn-secondary" id="ch-tts-slow">🐢 Ouvir devagar</button>
+            ${(ch.glossary || []).length ? `<button class="btn btn-sm btn-secondary" id="ch-toggle-gloss">📖 ${st.showGlossary ? "Ocultar" : "Ver"} glossário (${ch.glossary.length})</button>` : ""}
+          </div>
+
+          <div class="passage-box">${esc(ch.passage || "")}</div>
+
+          ${st.showGlossary && (ch.glossary || []).length ? `
+            <div class="card mb-2" style="background:var(--surface-2);">
+              <h4 class="mb-1">Glossário (FR → PT)</h4>
+              <div class="grid-3">
+                ${ch.glossary.map(g => `<div class="small"><strong>${esc(g.fr)}</strong> — ${esc(g.pt)}</div>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <h3 class="mt-3 mb-2">Questões de Compreensão</h3>
+          <form id="form-challenge-submit">
+            ${(ch.questions || []).map((q, idx) => `
+              <div class="card mb-2" style="background:var(--surface-2);">
+                <div style="font-weight:600;" class="mb-1">${idx + 1}. ${esc(q.prompt)}</div>
+                ${q.type === "text" ? `
+                  <input type="text" data-ch-q="${idx}" value="${esc(st.answers[idx] || "")}" placeholder="Sua resposta..." />
+                ` : (q.options || []).map((opt, oIdx) => `
+                  <label style="display:flex; align-items:center; gap:8px; padding:6px 0; cursor:pointer;">
+                    <input type="radio" name="ch_q_${idx}" value="${oIdx}" ${String(st.answers[idx]) === String(oIdx) ? "checked" : ""} />
+                    <span>${esc(opt)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            `).join("")}
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              ${isPractice ? "Enviar respostas (Treino)" : "Enviar respostas oficiais e calcular Elo"}
+            </button>
+          </form>
+        </div>
+      `;
+
+      root.querySelector("#ch-exit").onclick = () => {
+        state.activeChallengeQuiz = null;
+        renderChallengesView();
+      };
+      root.querySelector("#ch-tts-normal").onclick = () => speakFrench(ch.passage || "", false);
+      root.querySelector("#ch-tts-slow").onclick = () => speakFrench(ch.passage || "", true);
+      const glossBtn = root.querySelector("#ch-toggle-gloss");
+      if (glossBtn) {
+        glossBtn.onclick = () => {
+          // Persist current typed/selected answers before re-render
+          captureChallengeInputs(root, st);
+          st.showGlossary = !st.showGlossary;
+          renderChallengePlayer(root);
+        };
+      }
+
+      root.querySelector("#form-challenge-submit").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        captureChallengeInputs(root, st);
+        await submitChallenge(st, isPractice);
+        renderChallengePlayer(root);
+      });
+    }
+
+    function captureChallengeInputs(root, st) {
+      const qs = st.challenge.questions || [];
+      qs.forEach((q, idx) => {
+        if (q.type === "text") {
+          const inp = root.querySelector(`[data-ch-q="${idx}"]`);
+          if (inp) st.answers[idx] = inp.value;
+        } else {
+          const checked = root.querySelector(`input[name="ch_q_${idx}"]:checked`);
+          if (checked) st.answers[idx] = Number(checked.value);
+        }
+      });
+    }
+
+    async function submitChallenge(st, isPractice) {
+      const ch = st.challenge;
+      const qs = ch.questions || [];
+      let correct = 0;
+      const details = qs.map((q, idx) => {
+        if (q.type === "text") {
+          const raw = st.answers[idx] || "";
+          const accepted = (q.acceptedAnswers || [q.correctAnswer || ""]).filter(Boolean);
+          const ok = accepted.some(a => normalizeAnswer(a) === normalizeAnswer(raw));
+          if (ok) correct++;
+          return { prompt: q.prompt, ok, userAnswer: raw, expected: accepted[0] || "" };
+        } else {
+          const chosen = st.answers[idx];
+          const expectedIdx = Number(q.correctIndex || 0);
+          const ok = Number(chosen) === expectedIdx;
+          if (ok) correct++;
+          return {
+            prompt: q.prompt,
+            ok,
+            userAnswer: chosen !== undefined ? (q.options || [])[chosen] : "",
+            expected: (q.options || [])[expectedIdx] || ""
+          };
+        }
+      });
+
+      const score = qs.length ? Math.round((correct / qs.length) * 100) : 0;
+      const eloBefore = state.userDoc.elo ?? 1000;
+      let eloDelta = 0;
+      let eloAfter = eloBefore;
+
+      if (!isPractice) {
+        const baseElo = Number(ch.baseElo || 1050);
+        const kFactor = Number(ch.kFactor || 32);
+        const expectedScore = 1 / (1 + Math.pow(10, (baseElo - eloBefore) / 400));
+        const actualScore = score / 100;
+        eloDelta = Math.round(kFactor * (actualScore - expectedScore));
+        eloAfter = Math.max(100, eloBefore + eloDelta);
+
+        const nowIso = new Date().toISOString();
+        const updatedChallenges = {
+          ...(state.userDoc.completedChallenges || {}),
+          [ch.id]: {
+            title: ch.title,
+            weekLabel: ch.weekLabel || "",
+            score,
+            eloBefore,
+            eloAfter,
+            eloDelta,
+            officialDone: true,
+            completedAt: nowIso
+          }
+        };
+        const eloHistory = [
+          {
+            challengeId: ch.id,
+            title: ch.title,
+            score,
+            eloBefore,
+            eloAfter,
+            eloDelta,
+            at: nowIso
+          },
+          ...(state.userDoc.eloHistory || [])
+        ].slice(0, 50);
+
+        state.userDoc.elo = eloAfter;
+        state.userDoc.completedChallenges = updatedChallenges;
+        state.userDoc.eloHistory = eloHistory;
+        state.userDoc.updatedAt = nowIso;
+
+        try {
+          await updateDoc(doc(db, "users", state.authUser.uid), {
+            elo: eloAfter,
+            completedChallenges: updatedChallenges,
+            eloHistory,
+            updatedAt: nowIso
+          });
+          await syncPublicProfile(state.authUser.uid, state.userDoc);
+          updateHeader();
+          toast(`Elo atualizado: ${eloDelta >= 0 ? "+" : ""}${eloDelta} (${eloAfter})`, "success");
+        } catch (err) {
+          toast("Erro ao salvar Elo: " + firebaseErrorPt(err), "error");
+        }
+      }
+
+      st.submitted = true;
+      st.result = { score, correct, total: qs.length, eloBefore, eloAfter, eloDelta, isPractice, details };
+    }
+
+    // =========================================================================
+    // 10. VIEW: RANKING ELO (PUBLIC PROFILES ONLY — NO EMAIL)
+    // =========================================================================
+    function renderRankingView() {
+      const root = document.getElementById("view-ranking");
+      const medals = ["🥇", "🥈", "🥉"];
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="flex-between mb-2">
+            <div>
+              <h2>📊 Ranking Elo — FalaFrançais</h2>
+              <p class="small muted">Classificação baseada nos Desafios Semanais. Apenas nome, avatar, nível CEFR e Elo são públicos.</p>
+            </div>
+            <button class="btn btn-sm btn-secondary" id="btn-refresh-ranking">↻ Atualizar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Estudante</th>
+                  <th>Nível CEFR</th>
+                  <th>Lições</th>
+                  <th>Desafios</th>
+                  <th>Elo</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.ranking.length === 0 ? `<tr><td colspan="6" class="muted">Nenhum perfil encontrado.</td></tr>` : state.ranking.map((p, i) => `
+                  <tr style="${p.uid === state.authUser.uid ? "background:var(--primary-soft); font-weight:600;" : ""}">
+                    <td>${medals[i] || (i + 1)}</td>
+                    <td>
+                      <div class="flex">
+                        ${renderAvatarHTML(p)}
+                        <span>${esc(p.name || "Estudante")} ${p.uid === state.authUser.uid ? '<span class="badge badge-blue">Você</span>' : ""}</span>
+                      </div>
+                    </td>
+                    <td><span class="badge badge-blue">${esc(p.cefrLevel || "A1")}</span></td>
+                    <td>${p.completedLessonsCount || 0}</td>
+                    <td>${p.challengesCompletedCount || 0}</td>
+                    <td><span class="badge badge-purple">${p.elo ?? 1000}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      root.querySelector("#btn-refresh-ranking").onclick = async () => {
+        await loadRanking();
+        renderRankingView();
+      };
+    }
+
+    // =========================================================================
+    // 11. VIEW: MEU PERFIL (ÁRVORE DE COMPETÊNCIAS + CONFIGURAÇÕES + EXCLUSÃO)
+    // =========================================================================
+    function renderProfileView() {
+      const root = document.getElementById("view-profile");
+      const u = state.userDoc;
+      const cefr = getCefrInfo(u.xp || 0);
+      const completedArr = Object.values(u.completedLessons || {});
+      const passedCount = completedArr.filter(x => x.passed).length;
+      const avgScore = completedArr.length
+        ? Math.round(completedArr.reduce((acc, x) => acc + (x.bestScore || 0), 0) / completedArr.length)
+        : 0;
+
+      root.innerHTML = `
+        <div class="card mb-2">
+          <div class="flex-between">
+            <div class="flex" style="gap:16px;">
+              ${renderAvatarHTML(u, true)}
+              <div>
+                <h2>${esc(u.name || "Estudante")}</h2>
+                <div class="flex mt-1" style="flex-wrap:wrap;">
+                  <span class="badge badge-blue">Nível ${esc(cefr.current.code)} — ${esc(cefr.current.name)}</span>
+                  <span class="badge badge-purple">Elo ${u.elo ?? 1000}</span>
+                  <span class="badge badge-amber">${u.xp || 0} XP</span>
+                  <span class="badge badge-green">${passedCount} lições • Média ${avgScore}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="progress-track mt-2"><div class="progress-fill" style="width:${cefr.pct}%"></div></div>
+        </div>
+
+        <div class="subtabs">
+          <button class="subtab ${state.profileSubtab === "tree" ? "active" : ""}" data-ptab="tree">🌳 Árvore de Competências & Elo</button>
+          <button class="subtab ${state.profileSubtab === "settings" ? "active" : ""}" data-ptab="settings">⚙️ Configurações da Conta</button>
+        </div>
+
+        <div id="profile-tab-body"></div>
+      `;
+
+      root.querySelectorAll("[data-ptab]").forEach(b => {
+        b.addEventListener("click", () => {
+          state.profileSubtab = b.dataset.ptab;
+          renderProfileView();
+        });
+      });
+
+      const body = root.querySelector("#profile-tab-body");
+      if (state.profileSubtab === "tree") {
+        renderSkillTreeTab(body);
+      } else {
+        renderProfileSettingsTab(body);
+      }
+    }
+
+    function renderSkillTreeTab(container) {
+      const tiers = CEFR_LEVELS.map(lvl => ({
+        code: lvl.code,
+        lessons: state.lessons.filter(l => (l.cefrLevel || "A1") === lvl.code)
+      })).filter(t => t.lessons.length > 0);
+
+      const history = state.userDoc.eloHistory || [];
+
+      container.innerHTML = `
+        <div class="card mb-2">
+          <h3>🌳 Árvore de Competências (CEFR)</h3>
+          <p class="small muted mb-2">Clique em qualquer lição desbloqueada para iniciar ou praticar.</p>
+          ${tiers.length === 0 ? `<p class="muted">Nenhuma lição cadastrada ainda.</p>` : `
+            <div class="tree-wrapper">
+              <div class="tree-canvas" id="skill-tree-canvas">
+                <svg class="tree-svg" id="skill-tree-svg"></svg>
+                ${tiers.map(t => `
+                  <div class="tree-tier">
+                    <div class="tier-label">${esc(t.code)}</div>
+                    <div class="tree-nodes">
+                      ${t.lessons.map(l => {
+                        const unlocked = isLessonUnlocked(l);
+                        const prog = state.userDoc.completedLessons?.[l.id];
+                        const passed = Boolean(prog?.passed);
+                        const cls = passed ? "passed" : unlocked ? "unlocked" : "locked";
+                        const stars = passed ? (prog.bestScore >= 95 ? "⭐⭐⭐" : prog.bestScore >= 80 ? "⭐⭐" : "⭐") : (unlocked ? "🔓" : "🔒");
+                        return `
+                          <div class="tree-node ${cls}" data-node-id="${esc(l.id)}" data-unlocked="${unlocked}">
+                            <div style="font-size:1rem;">${stars}</div>
+                            <div style="font-weight:700; font-size:0.86rem; margin-top:4px;">${esc(l.title)}</div>
+                            <div class="small muted">${prog ? `${prog.bestScore}%` : `+${l.xpReward || 50} XP`}</div>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `}
+        </div>
+
+        <div class="card">
+          <h3>📈 Histórico de Elo (Desafios Semanais)</h3>
+          ${history.length === 0 ? `<p class="small muted mt-1">Você ainda não concluiu nenhum desafio semanal valendo Elo.</p>` : `
+            <div class="table-wrap mt-1">
+              <table>
+                <thead><tr><th>Desafio</th><th>Nota</th><th>Elo</th><th>Data</th></tr></thead>
+                <tbody>
+                  ${history.map(h => `
+                    <tr>
+                      <td>${esc(h.title || h.challengeId)}</td>
+                      <td>${h.score}%</td>
+                      <td>
+                        ${h.eloBefore} → <strong>${h.eloAfter}</strong>
+                        <span class="badge ${h.eloDelta >= 0 ? "badge-green" : "badge-red"}">${h.eloDelta >= 0 ? "+" : ""}${h.eloDelta}</span>
+                      </td>
+                      <td class="small muted">${new Date(h.at).toLocaleDateString("pt-BR")}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+
+      container.querySelectorAll(".tree-node").forEach(node => {
+        node.addEventListener("click", () => {
+          if (node.dataset.unlocked !== "true") {
+            toast("Conclua os pré-requisitos com pelo menos 70% para desbloquear.", "info");
+            return;
+          }
+          state.currentView = "learn";
+          document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === "learn"));
+          ["learn", "challenges", "ranking", "profile", "admin"].forEach(v => {
+            document.getElementById(`view-${v}`).classList.toggle("hidden", v !== "learn");
+          });
+          startLesson(node.dataset.nodeId);
+        });
+      });
+
+      requestAnimationFrame(drawSkillTreeLines);
+    }
+
+    function drawSkillTreeLines() {
+      const canvas = document.getElementById("skill-tree-canvas");
+      const svg = document.getElementById("skill-tree-svg");
+      if (!canvas || !svg) return;
+      const cRect = canvas.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${cRect.width} ${cRect.height}`);
+      let paths = "";
+
+      state.lessons.forEach(lesson => {
+        const toEl = canvas.querySelector(`[data-node-id="${CSS.escape(lesson.id)}"]`);
+        if (!toEl) return;
+        const toRect = toEl.getBoundingClientRect();
+        const x2 = toRect.left - cRect.left + toRect.width / 2;
+        const y2 = toRect.top - cRect.top;
+
+        (lesson.prerequisites || []).forEach(pid => {
+          const fromEl = canvas.querySelector(`[data-node-id="${CSS.escape(pid)}"]`);
+          if (!fromEl) return;
+          const fromRect = fromEl.getBoundingClientRect();
+          const x1 = fromRect.left - cRect.left + fromRect.width / 2;
+          const y1 = fromRect.top - cRect.top + fromRect.height;
+          const passed = Boolean(state.userDoc.completedLessons?.[pid]?.passed);
+          const color = passed ? "#16a34a" : "#cbd5e1";
+          const midY = (y1 + y2) / 2;
+          paths += `<path d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="${passed ? "" : "5,5"}" />`;
+        });
+      });
+      svg.innerHTML = paths;
+    }
+
+    window.addEventListener("resize", () => {
+      if (state.currentView === "profile" && state.profileSubtab === "tree") {
+        drawSkillTreeLines();
+      }
+    });
+
+    function renderProfileSettingsTab(container) {
+      const u = state.userDoc;
+      const logs = u.securityLog || [];
+
+      container.innerHTML = `
+        <div class="grid-2">
+          <!-- Nome e Foto -->
+          <div class="card">
+            <h3>Nome de Usuário & Foto</h3>
+            <form id="form-update-name" class="mt-2">
+              <div class="field">
+                <label for="set-name">Novo nome de usuário</label>
+                <input type="text" id="set-name" required minlength="2" maxlength="40" value="${esc(u.name || "")}" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Salvar nome</button>
+            </form>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+            <div class="field">
+              <label for="set-photo">Alterar foto de perfil (redimensionada 200×200)</label>
+              <input type="file" id="set-photo" accept="image/*" />
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-remove-photo">Remover foto atual</button>
+          </div>
+
+          <!-- E-mail -->
+          <div class="card">
+            <h3>Alterar E-mail</h3>
+            <p class="small muted mt-1">Por segurança, o novo e-mail só é ativado após clicar no link de confirmação enviado.</p>
+            <form id="form-update-email" class="mt-2">
+              <div class="field">
+                <label for="set-new-email">Novo endereço de e-mail</label>
+                <input type="email" id="set-new-email" required placeholder="novo@email.com" />
+              </div>
+              <div class="field">
+                <label for="set-email-pwd">Senha atual (confirmação)</label>
+                <input type="password" id="set-email-pwd" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Enviar confirmação para novo e-mail</button>
+            </form>
+          </div>
+
+          <!-- Senha -->
+          <div class="card">
+            <h3>Alterar Senha</h3>
+            <form id="form-update-pwd" class="mt-2">
+              <div class="field">
+                <label for="set-cur-pwd">Senha atual</label>
+                <input type="password" id="set-cur-pwd" required />
+              </div>
+              <div class="field">
+                <label for="set-new-pwd">Nova senha</label>
+                <input type="password" id="set-new-pwd" required placeholder="8+ caracteres, 1 maiúscula, 1 símbolo" />
+                <div class="pwd-rules" id="set-pwd-rules">
+                  <div class="pwd-rule" data-rule="len">○ Pelo menos 8 caracteres</div>
+                  <div class="pwd-rule" data-rule="upper">○ Pelo menos 1 letra maiúscula (A–Z)</div>
+                  <div class="pwd-rule" data-rule="sym">○ Pelo menos 1 símbolo (!@#$%^&*...)</div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="set-confirm-pwd">Confirmar nova senha</label>
+                <input type="password" id="set-confirm-pwd" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Atualizar senha</button>
+            </form>
+          </div>
+
+          <!-- Journal de sécurité -->
+          <div class="card">
+            <h3>Atividade Recente da Conta</h3>
+            ${logs.length === 0 ? `<p class="small muted mt-1">Nenhuma alteração registrada.</p>` : `
+              <ul style="list-style:none; margin-top:10px; max-height:260px; overflow-y:auto;">
+                ${logs.map(l => `
+                  <li style="padding:8px 0; border-bottom:1px solid var(--border);" class="small">
+                    <div>${esc(l.action)}</div>
+                    <div class="muted" style="font-size:0.76rem;">${new Date(l.at).toLocaleString("pt-BR")}</div>
+                  </li>
+                `).join("")}
+              </ul>
+            `}
+          </div>
+        </div>
+
+        <!-- Zona de Perigo: Exclusão de conta -->
+        <div class="danger-zone mt-3">
+          <h3 style="color:var(--danger);">⚠️ Zona de Perigo — Excluir minha conta</h3>
+          ${state.isAdmin ? `
+            <p class="small mt-1" style="color:#7f1d1d;">
+              A conta Administradora está protegida contra auto-exclusão acidental nesta interface.
+            </p>
+          ` : `
+            <p class="small mt-1" style="color:#7f1d1d;">
+              Esta ação é <strong>permanente e irreversível</strong>. Todos os seus dados, progresso CEFR, XP e histórico Elo serão apagados definitivamente.
+            </p>
+            <form id="form-self-delete" class="mt-2" style="max-width:460px;">
+              <div class="field">
+                <label for="del-pwd">Digite sua senha atual</label>
+                <input type="password" id="del-pwd" required />
+              </div>
+              <div class="field">
+                <label for="del-confirm-word">Digite <strong>EXCLUIR</strong> para confirmar</label>
+                <input type="text" id="del-confirm-word" required placeholder="EXCLUIR" />
+              </div>
+              <button type="submit" class="btn btn-danger">🗑️ Excluir minha conta permanentemente</button>
+            </form>
+          `}
+        </div>
+      `;
+
+      bindPasswordChecklist(
+        container.querySelector("#set-new-pwd"),
+        container.querySelector("#set-pwd-rules")
+      );
+
+      // Update Name
+      container.querySelector("#form-update-name").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const newName = container.querySelector("#set-name").value.trim();
+        if (newName.length < 2) return toast("Nome muito curto.", "error");
+        try {
+          await updateProfile(auth.currentUser, { displayName: newName });
+          state.userDoc.name = newName;
+          await updateDoc(doc(db, "users", state.authUser.uid), {
+            name: newName,
+            updatedAt: new Date().toISOString()
+          });
+          await syncPublicProfile(state.authUser.uid, state.userDoc);
+          await appendSecurityLog(state.authUser.uid, `Nome alterado para "${newName}"`);
+          await sendNotificationEmail(
+            auth.currentUser.email,
+            "FalaFrançais — Nome de perfil alterado",
+            `Seu nome de usuário foi atualizado para "${newName}".`
+          );
+          updateHeader();
+          renderProfileView();
+          toast("Nome de usuário atualizado!", "success");
+        } catch (err) {
+          toast(firebaseErrorPt(err), "error");
+        }
+      });
+
+      // Update Photo
+      container.querySelector("#set-photo").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const dataURL = await resizeImageToDataURL(file, 200);
+          state.userDoc.photoURL = dataURL;
+          await updateDoc(doc(db, "users", state.authUser.uid), {
+            photoURL: dataURL,
+            updatedAt: new Date().toISOString()
+          });
+          await syncPublicProfile(state.authUser.uid, state.userDoc);
+          await appendSecurityLog(state.authUser.uid, "Foto de perfil atualizada");
+          updateHeader();
+          renderProfileView();
+          toast("Foto atualizada!", "success");
+        } catch (err) {
+          toast(firebaseErrorPt(err), "error");
+        }
+      });
+
+      container.querySelector("#btn-remove-photo").addEventListener("click", async () => {
+        try {
+          state.userDoc.photoURL = "";
+          await updateDoc(doc(db, "users", state.authUser.uid), {
+            photoURL: "",
+            updatedAt: new Date().toISOString()
+          });
+          await syncPublicProfile(state.authUser.uid, state.userDoc);
+          await appendSecurityLog(state.authUser.uid, "Foto de perfil removida");
+          updateHeader();
+          renderProfileView();
+          toast("Foto removida.", "success");
+        } catch (err) {
+          toast(firebaseErrorPt(err), "error");
+        }
+      });
+
+      // Update Email
+      container.querySelector("#form-update-email").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const newEmail = container.querySelector("#set-new-email").value.trim();
+        const curPwd = container.querySelector("#set-email-pwd").value;
+        try {
+          const cred = EmailAuthProvider.credential(auth.currentUser.email, curPwd);
+          await reauthenticateWithCredential(auth.currentUser, cred);
+          await verifyBeforeUpdateEmail(auth.currentUser, newEmail, {
+            url: window.location.origin + window.location.pathname
+          });
+          await appendSecurityLog(state.authUser.uid, `Solicitada alteração de e-mail para ${newEmail}`);
+          await sendNotificationEmail(
+            auth.currentUser.email,
+            "FalaFrançais — Solicitação de alteração de e-mail",
+            `Foi solicitada a alteração do e-mail da sua conta para ${newEmail}.`
+          );
+          toast("Link de confirmação enviado para o novo e-mail!", "success");
+          renderProfileView();
+        } catch (err) {
+          toast(firebaseErrorPt(err), "error");
+        }
+      });
+
+      // Update Password
+      container.querySelector("#form-update-pwd").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const curPwd = container.querySelector("#set-cur-pwd").value;
+        const newPwd = container.querySelector("#set-new-pwd").value;
+        const confPwd = container.querySelector("#set-confirm-pwd").value;
+        if (!validatePasswordPolicy(newPwd).valid) {
+          return toast("A nova senha precisa de 8+ caracteres, 1 maiúscula e 1 símbolo.", "error");
+        }
+        if (newPwd !== confPwd) {
+          return toast("As novas senhas não coincidem.", "error");
+        }
+        try {
+          const cred = EmailAuthProvider.credential(auth.currentUser.email, curPwd);
+          await reauthenticateWithCredential(auth.currentUser, cred);
+          await updatePassword(auth.currentUser, newPwd);
+          await appendSecurityLog(state.authUser.uid, "Senha alterada");
+          await sendNotificationEmail(
+            auth.currentUser.email,
+            "FalaFrançais — Sua senha foi alterada",
+            "Confirmamos que a senha da sua conta FalaFrançais foi alterada com sucesso."
+          );
+          toast("Senha alterada com sucesso!", "success");
+          renderProfileView();
+        } catch (err) {
+          toast(firebaseErrorPt(err), "error");
+        }
+      });
+
+      // Self-Delete Account
+      const delForm = container.querySelector("#form-self-delete");
+      if (delForm) {
+        delForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const pwd = container.querySelector("#del-pwd").value;
+          const word = container.querySelector("#del-confirm-word").value.trim();
+          if (word !== "EXCLUIR") {
+            return toast('Digite exatamente "EXCLUIR" para confirmar.', "error");
+          }
+          try {
+            const user = auth.currentUser;
+            const uid = user.uid;
+            const cred = EmailAuthProvider.credential(user.email, pwd);
+            await reauthenticateWithCredential(user, cred);
+
+            // Delete Firestore docs first while authenticated
+            await Promise.all([
+              deleteDoc(doc(db, "users", uid)),
+              deleteDoc(doc(db, "public_profiles", uid))
+            ]);
+            await deleteUser(user);
+            toast("Sua conta foi excluída permanentemente.", "success");
+          } catch (err) {
+            toast("Erro ao excluir conta: " + firebaseErrorPt(err), "error");
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 12. VIEW: ADMIN PANEL (FRANÇAIS)
+    // =========================================================================
+    function renderAdminView() {
+      const root = document.getElementById("view-admin");
+      root.innerHTML = `
+        <div class="flex-between mb-2">
+          <div>
+            <h2>🛠️ Administration — FalaFrançais</h2>
+            <p class="small muted">Gestion externe des leçons CEFR, des défis hebdomadaires Elo et des comptes utilisateurs.</p>
+          </div>
+          <span class="badge badge-green">Connecté en Admin</span>
+        </div>
+
+        <div class="subtabs">
+          <button class="subtab ${state.adminSubtab === "lessons" ? "active" : ""}" data-atab="lessons">📚 Leçons CEFR (${state.lessons.length})</button>
+          <button class="subtab ${state.adminSubtab === "challenges" ? "active" : ""}" data-atab="challenges">🏆 Défis Hebdo Elo (${state.challenges.length})</button>
+          <button class="subtab ${state.adminSubtab === "users" ? "active" : ""}" data-atab="users">👥 Utilisateurs (${state.adminUsers.length})</button>
+          <button class="subtab ${state.adminSubtab === "firebase" ? "active" : ""}" data-atab="firebase">🔐 Firebase & Règles</button>
+        </div>
+
+        <div id="admin-tab-body"></div>
+      `;
+
+      root.querySelectorAll("[data-atab]").forEach(b => {
+        b.addEventListener("click", () => {
+          state.adminSubtab = b.dataset.atab;
+          renderAdminView();
+        });
+      });
+
+      const body = root.querySelector("#admin-tab-body");
+      if (state.adminSubtab === "lessons") renderAdminLessons(body);
+      else if (state.adminSubtab === "challenges") renderAdminChallenges(body);
+      else if (state.adminSubtab === "users") renderAdminUsers(body);
+      else renderAdminFirebase(body);
+    }
+
+    // --- Admin Tab 1: Lessons CEFR ---
+    function renderAdminLessons(container) {
+      container.innerHTML = `
+        <div class="flex-between mb-2">
+          <div class="flex" style="flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-new-lesson">+ Nouvelle leçon</button>
+            <button class="btn btn-secondary btn-sm" id="btn-seed-lessons">⚡ Publier 6 leçons exemples sur Firestore</button>
+          </div>
+          <div class="flex" style="flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" id="btn-export-lessons">⬇ Exporter lessons.json</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              ⬆ Importer lessons.json
+              <input type="file" id="inp-import-lessons" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Niveau</th>
+                  <th>Ordre</th>
+                  <th>Titre</th>
+                  <th>Questions</th>
+                  <th>XP</th>
+                  <th>Prérequis</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.lessons.length === 0 ? `<tr><td colspan="7" class="muted">Aucune leçon dans Firestore.</td></tr>` : state.lessons.map(l => `
+                  <tr>
+                    <td><span class="badge badge-blue">${esc(l.cefrLevel || "A1")}</span></td>
+                    <td>${l.order || 0}</td>
+                    <td><strong>${esc(l.title)}</strong><div class="small muted">${esc(l.description || "")}</div></td>
+                    <td>${(l.questions || []).length}</td>
+                    <td>+${l.xpReward || 50}</td>
+                    <td class="small muted">${(l.prerequisites || []).length ? esc(l.prerequisites.join(", ")) : "Aucun"}</td>
+                    <td>
+                      <div class="flex">
+                        <button class="btn btn-sm btn-secondary" data-edit-lesson="${esc(l.id)}">✏️ Modifier</button>
+                        <button class="btn btn-sm btn-danger-outline" data-del-lesson="${esc(l.id)}">🗑️</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      container.querySelector("#btn-new-lesson").onclick = () => openLessonEditorModal(null);
+      container.querySelector("#btn-seed-lessons").onclick = seedSampleLessons;
+      container.querySelector("#btn-export-lessons").onclick = () => downloadJSON("lessons.json", state.lessons);
+      container.querySelector("#inp-import-lessons").onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const items = JSON.parse(await file.text());
+          if (!Array.isArray(items)) throw new Error("Le fichier JSON doit contenir un tableau.");
+          for (const item of items) {
+            const id = item.id || `lesson_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            await setDoc(doc(db, "lessons", id), { ...item, id });
+          }
+          await loadLessons();
+          renderAdminView();
+          toast(`${items.length} leçon(s) importée(s) dans Firestore.`, "success");
+        } catch (err) {
+          toast("Erreur import JSON : " + err.message, "error");
+        }
+      };
+
+      container.querySelectorAll("[data-edit-lesson]").forEach(btn => {
+        btn.onclick = () => openLessonEditorModal(state.lessons.find(l => l.id === btn.dataset.editLesson));
+      });
+      container.querySelectorAll("[data-del-lesson]").forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm("Supprimer cette leçon définitivement de Firestore ?")) return;
+          await deleteDoc(doc(db, "lessons", btn.dataset.delLesson));
+          await loadLessons();
+          renderAdminView();
+          toast("Leçon supprimée.", "success");
+        };
+      });
+    }
+
+    function openLessonEditorModal(existing) {
+      const lesson = existing ? JSON.parse(JSON.stringify(existing)) : {
+        id: `lesson_${Date.now()}`,
+        title: "",
+        description: "",
+        cefrLevel: "A1",
+        order: state.lessons.length + 1,
+        xpReward: 50,
+        prerequisites: [],
+        questions: [
+          { type: "qcm", prompt: "", audioText: "", options: ["", "", "", ""], correctIndex: 0, explanation: "" }
+        ]
+      };
+
+      const renderModal = () => {
+        const otherLessons = state.lessons.filter(l => l.id !== lesson.id);
+        openModal(`
+          <div class="flex-between mb-2">
+            <h3>${existing ? "Modifier la leçon" : "Nouvelle leçon CEFR"}</h3>
+            <button class="btn btn-sm btn-secondary" id="m-close">✕</button>
+          </div>
+          <form id="m-lesson-form">
+            <div class="grid-2">
+              <div class="field">
+                <label>Titre de la leçon</label>
+                <input type="text" id="ml-title" required value="${esc(lesson.title)}" />
+              </div>
+              <div class="field">
+                <label>Niveau CEFR</label>
+                <select id="ml-cefr">
+                  ${CEFR_LEVELS.map(c => `<option value="${c.code}" ${lesson.cefrLevel === c.code ? "selected" : ""}>${c.code} — ${c.name}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Description (affichée en portugais aux étudiants)</label>
+              <input type="text" id="ml-desc" value="${esc(lesson.description || "")}" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Ordre d'affichage</label>
+                <input type="number" id="ml-order" value="${lesson.order || 1}" />
+              </div>
+              <div class="field">
+                <label>Récompense XP</label>
+                <input type="number" id="ml-xp" value="${lesson.xpReward || 50}" />
+              </div>
+            </div>
+            ${otherLessons.length ? `
+              <div class="field">
+                <label>Prérequis (leçons à réussir ≥ 70%)</label>
+                <div style="max-height:110px; overflow-y:auto; border:1px solid var(--border); border-radius:10px; padding:8px;">
+                  ${otherLessons.map(ol => `
+                    <label style="display:flex; align-items:center; gap:8px; font-weight:400; margin:4px 0;">
+                      <input type="checkbox" class="ml-prereq" value="${esc(ol.id)}" ${(lesson.prerequisites || []).includes(ol.id) ? "checked" : ""} />
+                      <span>[${esc(ol.cefrLevel)}] ${esc(ol.title)}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="flex-between mt-2 mb-1">
+              <h4>Questions (${lesson.questions.length})</h4>
+              <div class="flex">
+                <button type="button" class="btn btn-sm btn-secondary" id="ml-add-qcm">+ QCM</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="ml-add-text">+ Texte libre</button>
+              </div>
+            </div>
+
+            <div id="ml-questions">
+              ${lesson.questions.map((q, qi) => `
+                <div class="card mb-2" style="background:var(--surface-2); padding:14px;">
+                  <div class="flex-between mb-1">
+                    <strong>Question ${qi + 1} (${q.type === "text" ? "Texte libre" : "QCM"})</strong>
+                    <button type="button" class="btn btn-sm btn-danger-outline" data-rm-q="${qi}">Supprimer</button>
+                  </div>
+                  <div class="field">
+                    <label>Énoncé</label>
+                    <input type="text" data-qf="prompt" data-qi="${qi}" required value="${esc(q.prompt || "")}" />
+                  </div>
+                  <div class="field">
+                    <label>Audio français TTS (optionnel)</label>
+                    <input type="text" data-qf="audioText" data-qi="${qi}" value="${esc(q.audioText || "")}" placeholder="Ex.: Bonjour, comment allez-vous ?" />
+                  </div>
+                  ${q.type === "text" ? `
+                    <div class="field">
+                      <label>Réponses acceptées (séparées par | )</label>
+                      <input type="text" data-qf="accepted" data-qi="${qi}" required value="${esc((q.acceptedAnswers || [q.correctAnswer || ""]).filter(Boolean).join(" | "))}" placeholder="Ex.: Bonjour | Salut" />
+                    </div>
+                  ` : `
+                    <div class="grid-2">
+                      ${[0, 1, 2, 3].map(oi => `
+                        <div class="field">
+                          <label>Option ${oi + 1} ${Number(q.correctIndex) === oi ? "✅" : ""}</label>
+                          <input type="text" data-qopt="${oi}" data-qi="${qi}" required value="${esc((q.options || [])[oi] || "")}" />
+                        </div>
+                      `).join("")}
+                    </div>
+                    <div class="field">
+                      <label>Bonne réponse</label>
+                      <select data-qf="correctIndex" data-qi="${qi}">
+                        ${[0, 1, 2, 3].map(oi => `<option value="${oi}" ${Number(q.correctIndex) === oi ? "selected" : ""}>Option ${oi + 1}</option>`).join("")}
+                      </select>
+                    </div>
+                  `}
+                  <div class="field" style="margin-bottom:0;">
+                    <label>Explication / Indice (optionnel)</label>
+                    <input type="text" data-qf="explanation" data-qi="${qi}" value="${esc(q.explanation || "")}" />
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="flex-between mt-2">
+              <button type="button" class="btn btn-secondary" id="m-cancel">Annuler</button>
+              <button type="submit" class="btn btn-primary">💾 Enregistrer dans Firestore</button>
+            </div>
+          </form>
+        `);
+
+        const syncFormToObj = () => {
+          lesson.title = document.getElementById("ml-title").value.trim();
+          lesson.cefrLevel = document.getElementById("ml-cefr").value;
+          lesson.description = document.getElementById("ml-desc").value.trim();
+          lesson.order = Number(document.getElementById("ml-order").value || 1);
+          lesson.xpReward = Number(document.getElementById("ml-xp").value || 50);
+          lesson.prerequisites = Array.from(document.querySelectorAll(".ml-prereq:checked")).map(c => c.value);
+
+          lesson.questions.forEach((q, qi) => {
+            q.prompt = document.querySelector(`[data-qf="prompt"][data-qi="${qi}"]`)?.value || "";
+            q.audioText = document.querySelector(`[data-qf="audioText"][data-qi="${qi}"]`)?.value || "";
+            q.explanation = document.querySelector(`[data-qf="explanation"][data-qi="${qi}"]`)?.value || "";
+            if (q.type === "text") {
+              const raw = document.querySelector(`[data-qf="accepted"][data-qi="${qi}"]`)?.value || "";
+              q.acceptedAnswers = raw.split("|").map(s => s.trim()).filter(Boolean);
+            } else {
+              q.options = [0, 1, 2, 3].map(oi => document.querySelector(`[data-qopt="${oi}"][data-qi="${qi}"]`)?.value || "");
+              q.correctIndex = Number(document.querySelector(`[data-qf="correctIndex"][data-qi="${qi}"]`)?.value || 0);
+            }
+          });
+        };
+
+        document.getElementById("m-close").onclick = closeModal;
+        document.getElementById("m-cancel").onclick = closeModal;
+        document.getElementById("ml-add-qcm").onclick = () => {
+          syncFormToObj();
+          lesson.questions.push({ type: "qcm", prompt: "", audioText: "", options: ["", "", "", ""], correctIndex: 0, explanation: "" });
+          renderModal();
+        };
+        document.getElementById("ml-add-text").onclick = () => {
+          syncFormToObj();
+          lesson.questions.push({ type: "text", prompt: "", audioText: "", acceptedAnswers: [""], explanation: "" });
+          renderModal();
+        };
+        document.querySelectorAll("[data-rm-q]").forEach(btn => {
+          btn.onclick = () => {
+            syncFormToObj();
+            lesson.questions.splice(Number(btn.dataset.rmQ), 1);
+            renderModal();
+          };
+        });
+
+        document.getElementById("m-lesson-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          syncFormToObj();
+          try {
+            await setDoc(doc(db, "lessons", lesson.id), { ...lesson, updatedAt: new Date().toISOString() });
+            closeModal();
+            await loadLessons();
+            renderAdminView();
+            toast("Leçon enregistrée dans Firestore !", "success");
+          } catch (err) {
+            toast(firebaseErrorPt(err), "error");
+          }
+        });
+      };
+      renderModal();
+    }
+
+    // --- Admin Tab 2: Weekly Challenges Elo ---
+    function renderAdminChallenges(container) {
+      container.innerHTML = `
+        <div class="flex-between mb-2">
+          <div class="flex" style="flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-new-ch">+ Nouveau défi hebdo</button>
+            <button class="btn btn-secondary btn-sm" id="btn-seed-ch">⚡ Publier 2 défis exemples sur Firestore</button>
+          </div>
+          <div class="flex" style="flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" id="btn-export-ch">⬇ Exporter weekly_challenges.json</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              ⬆ Importer weekly_challenges.json
+              <input type="file" id="inp-import-ch" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Semaine</th>
+                  <th>Titre</th>
+                  <th>CEFR</th>
+                  <th>Elo Base / K</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.challenges.length === 0 ? `<tr><td colspan="6" class="muted">Aucun défi hebdomadaire dans Firestore.</td></tr>` : state.challenges.map(c => `
+                  <tr>
+                    <td><span class="badge badge-purple">${esc(c.weekLabel || "Semaine")}</span></td>
+                    <td><strong>${esc(c.title)}</strong><div class="small muted">${(c.questions || []).length} questions</div></td>
+                    <td><span class="badge badge-blue">${esc(c.cefrLevel || "A2")}</span></td>
+                    <td class="small">Elo ${c.baseElo || 1050} (K=${c.kFactor || 32})</td>
+                    <td>${c.active !== false ? '<span class="badge badge-green">Actif</span>' : '<span class="badge badge-gray">Inactif</span>'}</td>
+                    <td>
+                      <div class="flex">
+                        <button class="btn btn-sm btn-secondary" data-edit-ch="${esc(c.id)}">✏️ Modifier</button>
+                        <button class="btn btn-sm btn-danger-outline" data-del-ch="${esc(c.id)}">🗑️</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      container.querySelector("#btn-new-ch").onclick = () => openChallengeEditorModal(null);
+      container.querySelector("#btn-seed-ch").onclick = seedSampleChallenges;
+      container.querySelector("#btn-export-ch").onclick = () => downloadJSON("weekly_challenges.json", state.challenges);
+      container.querySelector("#inp-import-ch").onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const items = JSON.parse(await file.text());
+          if (!Array.isArray(items)) throw new Error("Le fichier JSON doit contenir un tableau.");
+          for (const item of items) {
+            const id = item.id || `ch_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            await setDoc(doc(db, "weekly_challenges", id), { ...item, id });
+          }
+          await loadChallenges();
+          renderAdminView();
+          toast(`${items.length} défi(s) importé(s) dans Firestore.`, "success");
+        } catch (err) {
+          toast("Erreur import JSON : " + err.message, "error");
+        }
+      };
+
+      container.querySelectorAll("[data-edit-ch]").forEach(btn => {
+        btn.onclick = () => openChallengeEditorModal(state.challenges.find(c => c.id === btn.dataset.editCh));
+      });
+      container.querySelectorAll("[data-del-ch]").forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm("Supprimer ce défi hebdomadaire de Firestore ?")) return;
+          await deleteDoc(doc(db, "weekly_challenges", btn.dataset.delCh));
+          await loadChallenges();
+          renderAdminView();
+          toast("Défi supprimé.", "success");
+        };
+      });
+    }
+
+    function openChallengeEditorModal(existing) {
+      const ch = existing ? JSON.parse(JSON.stringify(existing)) : {
+        id: `challenge_${Date.now()}`,
+        weekLabel: "Semana 1",
+        title: "",
+        cefrLevel: "A2",
+        active: true,
+        baseElo: 1050,
+        kFactor: 32,
+        passage: "",
+        glossary: [{ fr: "", pt: "" }],
+        questions: [{ type: "qcm", prompt: "", options: ["", "", "", ""], correctIndex: 0 }],
+        createdAt: new Date().toISOString()
+      };
+
+      const renderModal = () => {
+        openModal(`
+          <div class="flex-between mb-2">
+            <h3>${existing ? "Modifier le défi hebdo" : "Nouveau défi hebdo Elo"}</h3>
+            <button class="btn btn-sm btn-secondary" id="mc-close">✕</button>
+          </div>
+          <form id="m-ch-form">
+            <div class="grid-2">
+              <div class="field">
+                <label>Titre du défi</label>
+                <input type="text" id="mc-title" required value="${esc(ch.title)}" />
+              </div>
+              <div class="field">
+                <label>Libellé de la semaine</label>
+                <input type="text" id="mc-week" required value="${esc(ch.weekLabel || "")}" placeholder="Ex.: Semana 1" />
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label>Niveau CEFR</label>
+                <select id="mc-cefr">
+                  ${CEFR_LEVELS.map(c => `<option value="${c.code}" ${ch.cefrLevel === c.code ? "selected" : ""}>${c.code}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label>Elo Difficulté (baseElo)</label>
+                <input type="number" id="mc-elo" value="${ch.baseElo || 1050}" />
+              </div>
+              <div class="field">
+                <label>Facteur K</label>
+                <input type="number" id="mc-k" value="${ch.kFactor || 32}" />
+              </div>
+            </div>
+            <div class="field">
+              <label style="display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" id="mc-active" ${ch.active !== false ? "checked" : ""} />
+                Défi actif (visible par les étudiants)
+              </label>
+            </div>
+            <div class="field">
+              <label>Texte d'étude en français</label>
+              <textarea id="mc-passage" required style="min-height:130px;">${esc(ch.passage || "")}</textarea>
+            </div>
+
+            <div class="flex-between mt-2 mb-1">
+              <h4>Glossaire FR → PT (${(ch.glossary || []).length})</h4>
+              <button type="button" class="btn btn-sm btn-secondary" id="mc-add-gloss">+ Mot</button>
+            </div>
+            ${(ch.glossary || []).map((g, gi) => `
+              <div class="flex mb-1">
+                <input type="text" data-gfr="${gi}" placeholder="Mot en français" value="${esc(g.fr || "")}" />
+                <input type="text" data-gpt="${gi}" placeholder="Traduction PT" value="${esc(g.pt || "")}" />
+                <button type="button" class="btn btn-sm btn-danger-outline" data-rm-g="${gi}">✕</button>
+              </div>
+            `).join("")}
+
+            <div class="flex-between mt-2 mb-1">
+              <h4>Questions de compréhension (${(ch.questions || []).length})</h4>
+              <div class="flex">
+                <button type="button" class="btn btn-sm btn-secondary" id="mc-add-qcm">+ QCM</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="mc-add-text">+ Texte</button>
+              </div>
+            </div>
+            ${(ch.questions || []).map((q, qi) => `
+              <div class="card mb-2" style="background:var(--surface-2); padding:14px;">
+                <div class="flex-between mb-1">
+                  <strong>Question ${qi + 1} (${q.type === "text" ? "Texte" : "QCM"})</strong>
+                  <button type="button" class="btn btn-sm btn-danger-outline" data-rm-cq="${qi}">Supprimer</button>
+                </div>
+                <div class="field">
+                  <label>Question</label>
+                  <input type="text" data-cqf="prompt" data-cqi="${qi}" required value="${esc(q.prompt || "")}" />
+                </div>
+                ${q.type === "text" ? `
+                  <div class="field" style="margin-bottom:0;">
+                    <label>Réponses acceptées (séparées par | )</label>
+                    <input type="text" data-cqf="accepted" data-cqi="${qi}" required value="${esc((q.acceptedAnswers || [q.correctAnswer || ""]).filter(Boolean).join(" | "))}" />
+                  </div>
+                ` : `
+                  <div class="grid-2">
+                    ${[0, 1, 2, 3].map(oi => `
+                      <div class="field">
+                        <label>Option ${oi + 1}</label>
+                        <input type="text" data-cqopt="${oi}" data-cqi="${qi}" required value="${esc((q.options || [])[oi] || "")}" />
+                      </div>
+                    `).join("")}
+                  </div>
+                  <div class="field" style="margin-bottom:0;">
+                    <label>Bonne réponse</label>
+                    <select data-cqf="correctIndex" data-cqi="${qi}">
+                      ${[0, 1, 2, 3].map(oi => `<option value="${oi}" ${Number(q.correctIndex) === oi ? "selected" : ""}>Option ${oi + 1}</option>`).join("")}
+                    </select>
+                  </div>
+                `}
+              </div>
+            `).join("")}
+
+            <div class="flex-between mt-2">
+              <button type="button" class="btn btn-secondary" id="mc-cancel">Annuler</button>
+              <button type="submit" class="btn btn-primary">💾 Enregistrer le défi</button>
+            </div>
+          </form>
+        `);
+
+        const syncCh = () => {
+          ch.title = document.getElementById("mc-title").value.trim();
+          ch.weekLabel = document.getElementById("mc-week").value.trim();
+          ch.cefrLevel = document.getElementById("mc-cefr").value;
+          ch.baseElo = Number(document.getElementById("mc-elo").value || 1050);
+          ch.kFactor = Number(document.getElementById("mc-k").value || 32);
+          ch.active = document.getElementById("mc-active").checked;
+          ch.passage = document.getElementById("mc-passage").value;
+
+          ch.glossary = (ch.glossary || []).map((_, gi) => ({
+            fr: document.querySelector(`[data-gfr="${gi}"]`)?.value.trim() || "",
+            pt: document.querySelector(`[data-gpt="${gi}"]`)?.value.trim() || ""
+          })).filter(g => g.fr || g.pt);
+
+          ch.questions.forEach((q, qi) => {
+            q.prompt = document.querySelector(`[data-cqf="prompt"][data-cqi="${qi}"]`)?.value || "";
+            if (q.type === "text") {
+              const raw = document.querySelector(`[data-cqf="accepted"][data-cqi="${qi}"]`)?.value || "";
+              q.acceptedAnswers = raw.split("|").map(s => s.trim()).filter(Boolean);
+            } else {
+              q.options = [0, 1, 2, 3].map(oi => document.querySelector(`[data-cqopt="${oi}"][data-cqi="${qi}"]`)?.value || "");
+              q.correctIndex = Number(document.querySelector(`[data-cqf="correctIndex"][data-cqi="${qi}"]`)?.value || 0);
+            }
+          });
+        };
+
+        document.getElementById("mc-close").onclick = closeModal;
+        document.getElementById("mc-cancel").onclick = closeModal;
+        document.getElementById("mc-add-gloss").onclick = () => { syncCh(); ch.glossary.push({ fr: "", pt: "" }); renderModal(); };
+        document.getElementById("mc-add-qcm").onclick = () => { syncCh(); ch.questions.push({ type: "qcm", prompt: "", options: ["", "", "", ""], correctIndex: 0 }); renderModal(); };
+        document.getElementById("mc-add-text").onclick = () => { syncCh(); ch.questions.push({ type: "text", prompt: "", acceptedAnswers: [""] }); renderModal(); };
+        document.querySelectorAll("[data-rm-g]").forEach(b => b.onclick = () => { syncCh(); ch.glossary.splice(Number(b.dataset.rmG), 1); renderModal(); });
+        document.querySelectorAll("[data-rm-cq]").forEach(b => b.onclick = () => { syncCh(); ch.questions.splice(Number(b.dataset.rmCq), 1); renderModal(); });
+
+        document.getElementById("m-ch-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          syncCh();
+          try {
+            await setDoc(doc(db, "weekly_challenges", ch.id), { ...ch, updatedAt: new Date().toISOString() });
+            closeModal();
+            await loadChallenges();
+            renderAdminView();
+            toast("Défi hebdomadaire enregistré !", "success");
+          } catch (err) {
+            toast(firebaseErrorPt(err), "error");
+          }
+        });
+      };
+      renderModal();
+    }
+
+    // --- Admin Tab 3: Utilisateurs (Renommer + Supprimer + Export CSV) ---
+    function renderAdminUsers(container) {
+      let searchTerm = "";
+
+      const renderTable = () => {
+        const filtered = state.adminUsers.filter(u => {
+          const s = searchTerm.toLowerCase();
+          return !s || (u.name || "").toLowerCase().includes(s) || (u.email || "").toLowerCase().includes(s);
+        });
+
+        const tbody = container.querySelector("#admin-users-tbody");
+        tbody.innerHTML = filtered.length === 0
+          ? `<tr><td colspan="7" class="muted">Aucun utilisateur trouvé.</td></tr>`
+          : filtered.map(u => {
+            const cefr = getCefrInfo(u.xp || 0).current.code;
+            const lessonsDone = Object.values(u.completedLessons || {}).filter(l => l.passed).length;
+            const chDone = Object.values(u.completedChallenges || {}).filter(c => c.officialDone).length;
+            const isRowAdmin = u.uid === ADMIN_UID || u.id === ADMIN_UID;
+            return `
+              <tr>
+                <td>
+                  <div class="flex">
+                    ${renderAvatarHTML(u)}
+                    <div>
+                      <strong>${esc(u.name || "Sans nom")}</strong>
+                      ${isRowAdmin ? '<span class="badge badge-green">Admin</span>' : ""}
+                    </div>
+                  </div>
+                </td>
+                <td class="small">${esc(u.email || "—")}</td>
+                <td><span class="badge badge-blue">${cefr}</span></td>
+                <td>${u.xp || 0} XP</td>
+                <td><span class="badge badge-purple">${u.elo ?? 1000}</span></td>
+                <td class="small">${lessonsDone} leç. / ${chDone} déf.</td>
+                <td>
+                  <div class="flex">
+                    <button class="btn btn-sm btn-secondary" data-rename-uid="${esc(u.id)}">✏️ Renommer</button>
+                    ${!isRowAdmin ? `<button class="btn btn-sm btn-danger-outline" data-delete-uid="${esc(u.id)}">🗑️ Supprimer</button>` : ""}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join("");
+
+        tbody.querySelectorAll("[data-rename-uid]").forEach(btn => {
+          btn.onclick = () => openAdminRenameModal(state.adminUsers.find(u => u.id === btn.dataset.renameUid));
+        });
+        tbody.querySelectorAll("[data-delete-uid]").forEach(btn => {
+          btn.onclick = () => openAdminDeleteModal(state.adminUsers.find(u => u.id === btn.dataset.deleteUid));
+        });
+      };
+
+      container.innerHTML = `
+        <div class="flex-between mb-2">
+          <input type="text" id="admin-user-search" placeholder="Rechercher par nom ou e-mail..." style="max-width:340px;" />
+          <div class="flex">
+            <button class="btn btn-secondary btn-sm" id="btn-export-csv">⬇ Exporter CSV</button>
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-users">↻ Rafraîchir</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>E-mail (privé)</th>
+                  <th>CEFR</th>
+                  <th>XP</th>
+                  <th>Elo</th>
+                  <th>Progression</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      container.querySelector("#admin-user-search").addEventListener("input", (e) => {
+        searchTerm = e.target.value.trim();
+        renderTable();
+      });
+
+      container.querySelector("#btn-refresh-users").onclick = async () => {
+        await loadAdminUsers();
+        renderTable();
+      };
+
+      container.querySelector("#btn-export-csv").onclick = () => {
+        const rows = [
+          ["UID", "Nom", "Email", "CEFR", "XP", "Elo", "Lecons_Reussies", "Defis_Elo", "Inscription"],
+          ...state.adminUsers.map(u => [
+            u.id,
+            u.name || "",
+            u.email || "",
+            getCefrInfo(u.xp || 0).current.code,
+            u.xp || 0,
+            u.elo ?? 1000,
+            Object.values(u.completedLessons || {}).filter(l => l.passed).length,
+            Object.values(u.completedChallenges || {}).filter(c => c.officialDone).length,
+            u.createdAt || ""
+          ])
+        ];
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "falafrancais-utilisateurs.csv";
+        a.click();
+      };
+
+      renderTable();
+    }
+
+    function openAdminRenameModal(targetUser) {
+      if (!targetUser) return;
+      openModal(`
+        <div class="flex-between mb-2">
+          <h3>✏️ Renommer un profil</h3>
+          <button class="btn btn-sm btn-secondary" id="rm-close">✕</button>
+        </div>
+        <p class="small muted mb-2">Compte : <strong>${esc(targetUser.email || targetUser.id)}</strong></p>
+        <form id="form-admin-rename">
+          <div class="field">
+            <label for="ar-new-name">Nouveau nom affiché</label>
+            <input type="text" id="ar-new-name" required minlength="2" maxlength="40" value="${esc(targetUser.name || "")}" />
+          </div>
+          <div class="flex-between">
+            <button type="button" class="btn btn-secondary" id="rm-cancel">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById("rm-close").onclick = closeModal;
+      document.getElementById("rm-cancel").onclick = closeModal;
+      document.getElementById("form-admin-rename").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const newName = document.getElementById("ar-new-name").value.trim();
+        if (newName.length < 2) return;
+        try {
+          const nowIso = new Date().toISOString();
+          const logs = [
+            { action: `Nom modifié par l'administrateur en "${newName}"`, at: nowIso },
+            ...(targetUser.securityLog || [])
+          ].slice(0, 30);
+
+          await Promise.all([
+            updateDoc(doc(db, "users", targetUser.id), {
+              name: newName,
+              securityLog: logs,
+              updatedAt: nowIso
+            }),
+            setDoc(doc(db, "public_profiles", targetUser.id), {
+              name: newName,
+              updatedAt: nowIso
+            }, { merge: true })
+          ]);
+
+          if (targetUser.id === state.authUser.uid) {
+            state.userDoc.name = newName;
+            await updateProfile(auth.currentUser, { displayName: newName });
+            updateHeader();
+          }
+
+          closeModal();
+          await Promise.all([loadAdminUsers(), loadRanking()]);
+          renderAdminView();
+          toast("Nom du profil mis à jour !", "success");
+        } catch (err) {
+          toast(firebaseErrorPt(err), "error");
+        }
+      });
+    }
+
+    function openAdminDeleteModal(targetUser) {
+      if (!targetUser || targetUser.id === ADMIN_UID) return;
+      openModal(`
+        <div class="flex-between mb-2">
+          <h3 style="color:var(--danger);">🗑️ Supprimer un compte utilisateur</h3>
+          <button class="btn btn-sm btn-secondary" id="dm-close">✕</button>
+        </div>
+        <p class="small mb-2">
+          Vous êtes sur le point de supprimer <strong>${esc(targetUser.name || "Sans nom")}</strong> (${esc(targetUser.email || targetUser.id)}).
+          Ses documents <code>users</code> et <code>public_profiles</code> seront effacés et son UID sera révoqué via <code>deleted_users</code> (purge automatique dès sa prochaine tentative de connexion).
+        </p>
+        <form id="form-admin-delete">
+          <div class="field">
+            <label for="ad-confirm">Tapez <strong>SUPPRIMER</strong> pour confirmer</label>
+            <input type="text" id="ad-confirm" required placeholder="SUPPRIMER" />
+          </div>
+          <div class="flex-between">
+            <button type="button" class="btn btn-secondary" id="dm-cancel">Annuler</button>
+            <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById("dm-close").onclick = closeModal;
+      document.getElementById("dm-cancel").onclick = closeModal;
+      document.getElementById("form-admin-delete").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (document.getElementById("ad-confirm").value.trim() !== "SUPPRIMER") {
+          return toast('Tapez exactement "SUPPRIMER".', "error");
+        }
+        try {
+          const uid = targetUser.id;
+          await Promise.all([
+            deleteDoc(doc(db, "users", uid)),
+            deleteDoc(doc(db, "public_profiles", uid)),
+            setDoc(doc(db, "deleted_users", uid), {
+              deletedAt: new Date().toISOString(),
+              deletedBy: state.authUser.uid,
+              reason: "Supprimé par l'administrateur"
+            })
+          ]);
+          closeModal();
+          await Promise.all([loadAdminUsers(), loadRanking()]);
+          renderAdminView();
+          toast("Compte supprimé et révoqué.", "success");
+        } catch (err) {
+          toast("Erreur suppression : " + firebaseErrorPt(err), "error");
+        }
+      });
+    }
+
+    // --- Admin Tab 4: Firebase & Règles ---
+    function renderAdminFirebase(container) {
+      const rules = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.uid == "${ADMIN_UID}";
+    }
+
+    // Leçons CEFR : lecture par tout membre connecté, écriture Admin uniquement
+    match /lessons/{lessonId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Défis hebdomadaires Elo : lecture par tout membre connecté, écriture Admin uniquement
+    match /weekly_challenges/{challengeId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Données privées (email, progression, logs) : propriétaire ou Admin uniquement
+    match /users/{userId} {
+      allow read, write: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
+    }
+
+    // Profils publics pour le Ranking Elo (aucun email)
+    match /public_profiles/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
+    }
+
+    // Révocation immédiate des comptes supprimés par l'Admin
+    match /deleted_users/{userId} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}`;
+
+      container.innerHTML = `
+        <div class="card mb-2">
+          <h3>🔑 Votre UID Administrateur</h3>
+          <div class="flex mt-1">
+            <code style="background:#f1f5f9; padding:8px 12px; border-radius:8px;">${esc(state.authUser.uid)}</code>
+            <button class="btn btn-sm btn-secondary" id="btn-copy-uid">📋 Copier mon UID</button>
+          </div>
+          <p class="small muted mt-1">
+            Statut EmailJS (notifications de changements de profil / mdp) :
+            <strong>${EMAILJS_CONFIG.serviceId ? "Configuré ✅" : "Non configuré (optionnel)"}</strong>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="flex-between mb-1">
+            <h3>🛡️ Règles de sécurité Cloud Firestore (à publier dans la console Firebase)</h3>
+            <button class="btn btn-sm btn-primary" id="btn-copy-rules">📋 Copier les règles</button>
+          </div>
+          <pre class="code-box" id="firestore-rules-code">${esc(rules)}</pre>
+        </div>
+      `;
+
+      container.querySelector("#btn-copy-uid").onclick = () => {
+        navigator.clipboard.writeText(state.authUser.uid);
+        toast("UID copié !", "success");
+      };
+      container.querySelector("#btn-copy-rules").onclick = () => {
+        navigator.clipboard.writeText(rules);
+        toast("Règles Firestore copiées !", "success");
+      };
+    }
+
+    // =========================================================================
+    // 13. SEED SAMPLES & JSON DOWNLOAD
+    // =========================================================================
+    function downloadJSON(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    async function seedSampleLessons() {
+      const samples = [
+        {
+          id: "a1_salutations",
+          title: "Cumprimentos & Apresentação",
+          description: "Saudações essenciais e como dizer seu nome em francês.",
+          cefrLevel: "A1",
+          order: 1,
+          xpReward: 60,
+          prerequisites: [],
+          questions: [
+            {
+              type: "qcm",
+              prompt: 'Como se diz "Bom dia" em francês?',
+              audioText: "Bonjour !",
+              options: ["Bonsoir", "Bonjour", "Merci", "Au revoir"],
+              correctIndex: 1,
+              explanation: '"Bonjour" é usado durante o dia; "Bonsoir" à noite.'
+            },
+            {
+              type: "text",
+              prompt: 'Traduza para o francês: "Obrigado"',
+              audioText: "Merci beaucoup !",
+              acceptedAnswers: ["Merci", "Merci beaucoup"],
+              explanation: '"Merci" significa obrigado(a).'
+            },
+            {
+              type: "qcm",
+              prompt: 'Complete: "Je ___ Lucas."',
+              audioText: "Je m'appelle Lucas.",
+              options: ["suis", "m'appelle", "ai", "vais"],
+              correctIndex: 1,
+              explanation: 'Para dizer o nome usamos o verbo pronominal "s\'appeler".'
+            }
+          ]
+        },
+        {
+          id: "a1_etre_avoir",
+          title: "Verbos Être e Avoir",
+          description: "Domine os dois verbos mais importantes do francês.",
+          cefrLevel: "A1",
+          order: 2,
+          xpReward: 70,
+          prerequisites: ["a1_salutations"],
+          questions: [
+            {
+              type: "qcm",
+              prompt: 'Como se diz "Eu sou brasileiro"?',
+              audioText: "Je suis brésilien.",
+              options: ["J'ai brésilien", "Je suis brésilien", "Je vais brésilien", "Je fais brésilien"],
+              correctIndex: 1,
+              explanation: 'Usamos "être" (je suis) para nacionalidade.'
+            },
+            {
+              type: "text",
+              prompt: 'Complete com o verbo avoir: "J\'___ 20 ans." (digite apenas o verbo)',
+              audioText: "J'ai vingt ans.",
+              acceptedAnswers: ["ai"],
+              explanation: 'Em francês, a idade usa o verbo "avoir" (J\'ai).'
+            }
+          ]
+        },
+        {
+          id: "a1_cafe",
+          title: "No Café em Paris",
+          description: "Peça um café, um croissant e a conta educadamente.",
+          cefrLevel: "A1",
+          order: 3,
+          xpReward: 80,
+          prerequisites: ["a1_salutations"],
+          questions: [
+            {
+              type: "qcm",
+              prompt: 'Qual é a forma mais educada de pedir um café?',
+              audioText: "Je voudrais un café, s'il vous plaît.",
+              options: ["Donne-moi un café", "Je voudrais un café, s'il vous plaît", "Un café maintenant", "J'ai un café"],
+              correctIndex: 1,
+              explanation: '"Je voudrais..." (Eu gostaria de...) é a fórmula polida padrão.'
+            },
+            {
+              type: "text",
+              prompt: 'Como pedir "A conta, por favor" em francês?',
+              audioText: "L'addition, s'il vous plaît.",
+              acceptedAnswers: ["L'addition, s'il vous plaît", "L'addition s'il vous plait", "L'addition"],
+              explanation: '"L\'addition" significa a conta no restaurante/café.'
+            }
+          ]
+        },
+        {
+          id: "a2_passe_compose",
+          title: "Passé Composé (Passado)",
+          description: "Conte o que você fez ontem ou no fim de semana.",
+          cefrLevel: "A2",
+          order: 1,
+          xpReward: 100,
+          prerequisites: ["a1_etre_avoir", "a1_cafe"],
+          questions: [
+            {
+              type: "qcm",
+              prompt: 'Complete: "Hier, j\'___ mangé une crêpe."',
+              audioText: "Hier, j'ai mangé une crêpe.",
+              options: ["suis", "ai", "avais", "serai"],
+              correctIndex: 1,
+              explanation: 'A maioria dos verbos usa o auxiliar "avoir" no passé composé.'
+            },
+            {
+              type: "qcm",
+              prompt: 'Qual verbo usa "être" como auxiliar no passé composé?',
+              audioText: "Je suis allé à Lyon.",
+              options: ["Manger", "Parler", "Aller", "Finir"],
+              correctIndex: 2,
+              explanation: 'Verbos de deslocamento como "aller" usam "être".'
+            }
+          ]
+        },
+        {
+          id: "b1_subjonctif",
+          title: "Introdução ao Subjuntivo",
+          description: "Expresse desejo, necessidade e dúvida em francês.",
+          cefrLevel: "B1",
+          order: 1,
+          xpReward: 130,
+          prerequisites: ["a2_passe_compose"],
+          questions: [
+            {
+              type: "qcm",
+              prompt: 'Complete: "Il faut que tu ___ ton travail."',
+              audioText: "Il faut que tu fasses ton travail.",
+              options: ["fais", "fasses", "feras", "faisais"],
+              correctIndex: 1,
+              explanation: 'Após "Il faut que", usamos o subjuntivo presente ("fasses").'
+            }
+          ]
+        },
+        {
+          id: "b2_nuances",
+          title: "Conectores & Argumentação",
+          description: "Estruture argumentos complexos com precisão.",
+          cefrLevel: "B2",
+          order: 1,
+          xpReward: 160,
+          prerequisites: ["b1_subjonctif"],
+          questions: [
+            {
+              type: "qcm",
+              prompt: 'Qual conector expressa concessão ("embora") seguido de subjuntivo?',
+              audioText: "Bien qu'il pleuve, nous sortons.",
+              options: ["Parce que", "Bien que", "Donc", "Puisque"],
+              correctIndex: 1,
+              explanation: '"Bien que" exige sempre o subjuntivo.'
+            }
+          ]
+        }
+      ];
+
+      try {
+        for (const l of samples) {
+          await setDoc(doc(db, "lessons", l.id), l);
+        }
+        await loadLessons();
+        renderAdminView();
+        toast("6 leçons CEFR publiées sur Firestore !", "success");
+      } catch (err) {
+        toast("Erreur : " + firebaseErrorPt(err), "error");
+      }
+    }
+
+    async function seedSampleChallenges() {
+      const samples = [
+        {
+          id: "week1_boulangerie",
+          weekLabel: "Semana 1",
+          title: "Un matin à la boulangerie",
+          cefrLevel: "A2",
+          active: true,
+          baseElo: 1050,
+          kFactor: 32,
+          createdAt: new Date().toISOString(),
+          passage: "Chaque dimanche matin, Claire se lève à huit heures pour aller à la boulangerie du quartier. L'odeur du pain chaud remplit toute la rue. Elle achète toujours une baguette tradition bien cuite et deux croissants au beurre pour sa famille. Le boulanger, Monsieur Dupont, la connaît bien et lui offre parfois une petite chouquette.",
+          glossary: [
+            { fr: "le quartier", pt: "o bairro" },
+            { fr: "bien cuite", pt: "bem assada / crocante" },
+            { fr: "offrir", pt: "dar de presente / oferecer gratuitamente" },
+            { fr: "une chouquette", pt: "bolinho francês com açúcar pérola" }
+          ],
+          questions: [
+            {
+              type: "qcm",
+              prompt: "Em qual dia da semana Claire vai à padaria às 8h?",
+              options: ["Sábado", "Domingo", "Segunda-feira", "Sexta-feira"],
+              correctIndex: 1
+            },
+            {
+              type: "qcm",
+              prompt: "O que Claire compra sempre para a família?",
+              options: ["Dois pães de forma e um bolo", "Uma baguete e dois croissants", "Apenas chouquettes", "Um café e uma torta"],
+              correctIndex: 1
+            },
+            {
+              type: "text",
+              prompt: "Qual é o sobrenome do padeiro? (ex.: Martin)",
+              acceptedAnswers: ["Dupont", "Monsieur Dupont"]
+            }
+          ]
+        },
+        {
+          id: "week2_teletravail",
+          weekLabel: "Semana 2",
+          title: "Le télétravail en France",
+          cefrLevel: "B1",
+          active: true,
+          baseElo: 1200,
+          kFactor: 32,
+          createdAt: new Date(Date.now() - 1000).toISOString(),
+          passage: "Depuis quelques années, le télétravail s'est largement développé dans les grandes villes françaises. Beaucoup de salariés apprécient de gagner du temps en évitant les transports en commun aux heures de pointe. Toutefois, certains employeurs soulignent qu'il reste essentiel de maintenir des journées au bureau afin de préserver l'esprit d'équipe et la créativité collective.",
+          glossary: [
+            { fr: "les salariés", pt: "os trabalhadores assalariados" },
+            { fr: "les heures de pointe", pt: "horários de pico" },
+            { fr: "toutefois", pt: "contudo / no entanto" },
+            { fr: "préserver", pt: "preservar" }
+          ],
+          questions: [
+            {
+              type: "qcm",
+              prompt: "Qual vantagem do teletrabalho muitos trabalhadores apreciam segundo o texto?",
+              options: ["Ganhar um salário maior", "Evitar o transporte público nos horários de pico", "Trabalhar menos horas por semana", "Mudar de país"],
+              correctIndex: 1
+            },
+            {
+              type: "qcm",
+              prompt: "Por que alguns empregadores querem manter dias no escritório?",
+              options: ["Para reduzir a conta de energia", "Para preservar o espírito de equipe e a criatividade coletiva", "Porque a internet em casa é lenta", "Por obrigação legal"],
+              correctIndex: 1
+            }
+          ]
+        }
+      ];
+
+      try {
+        for (const c of samples) {
+          await setDoc(doc(db, "weekly_challenges", c.id), c);
+        }
+        await loadChallenges();
+        renderAdminView();
+        toast("2 défis hebdomadaires publiés sur Firestore !", "success");
+      } catch (err) {
+        toast("Erreur : " + firebaseErrorPt(err), "error");
+      }
+    }
+
+    // =========================================================================
+    // 14. BOOTSTRAP & AUTH LISTENER
+    // =========================================================================
+    const handledAction = await handleUrlActionIfPresent();
+    if (!handledAction) {
+      onAuthStateChanged(auth, async (user) => {
+        document.getElementById("loading-screen").classList.add("hidden");
+
+        if (!user) {
+          state.authUser = null;
+          state.userDoc = null;
+          state.isAdmin = false;
+          document.getElementById("app-shell").classList.add("hidden");
+          document.getElementById("auth-screen").classList.remove("hidden");
+          return;
+        }
+
+        // Vérifier si le compte a été révoqué/supprimé par l'administrateur
+        try {
+          const revSnap = await getDoc(doc(db, "deleted_users", user.uid));
+          if (revSnap.exists()) {
+            try {
+              await deleteDoc(doc(db, "deleted_users", user.uid));
+            } catch {}
+            try {
+              await deleteUser(user);
+            } catch {
+              await signOut(auth);
+            }
+            toast("Esta conta foi removida por um administrador.", "error");
+            return;
+          }
+        } catch (err) {
+          console.warn("Revocation check error:", err);
+        }
+
+        try {
+          state.authUser = user;
+          state.isAdmin = user.uid === ADMIN_UID;
+          state.userDoc = await ensureUserDoc(user);
+
+          document.getElementById("auth-screen").classList.add("hidden");
+          document.getElementById("app-shell").classList.remove("hidden");
+          updateHeader();
+          await navigate(state.currentView || "learn");
+        } catch (err) {
+          toast("Erro ao carregar perfil: " + firebaseErrorPt(err), "error");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
